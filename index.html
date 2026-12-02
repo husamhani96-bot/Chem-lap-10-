@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta property="og:title" content="مختبر الكيمياء الذكي – الصف العاشر (المنهاج الأردني)">
+<meta property="og:description" content="محاكاة ثلاثية الأبعاد، تجارب افتراضية، ألعاب تعليمية، ووضع نظارة VR لمادة الكيمياء – الصف العاشر.">
+<meta property="og:type" content="website">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر الكيمياء الذكي – الصف العاشر</title>
+<style>
+:root{--bg:#06101c;--fg:#e8f1fb;--card:rgba(16,32,52,.74);--ac:#2ee6d6;--ac2:#ff9f43;--mu:#8fa9c4;--bd:rgba(120,170,220,.22);--ok:#35d07f;--no:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef4fb;--fg:#10243a;--card:rgba(255,255,255,.86);--ac:#0b8f88;--ac2:#e07a1f;--mu:#5b6f84;--bd:rgba(40,80,130,.18);--ok:#1b8a3a;--no:#c0392b}}
+:root[data-theme="light"]{--bg:#eef4fb;--fg:#10243a;--card:rgba(255,255,255,.86);--ac:#0b8f88;--ac2:#e07a1f;--mu:#5b6f84;--bd:rgba(40,80,130,.18);--ok:#1b8a3a;--no:#c0392b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--fg);font-family:"Cairo","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75;background:radial-gradient(1100px 560px at 90% -10%,rgba(46,230,214,.16),transparent 60%),radial-gradient(900px 480px at 0% 25%,rgba(130,90,255,.14),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+header{padding:14px 18px;background:linear-gradient(120deg,rgba(11,61,92,.92),rgba(11,122,117,.9),rgba(88,60,200,.85));color:#fff;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px}.logo span{font-size:1.7rem;background:rgba(255,255,255,.16);border-radius:14px;padding:2px 10px}
+header h1{font-size:1.1rem;margin:0;font-weight:800}header small{opacity:.85;font-weight:400}
+#st{font-size:.82rem;background:rgba(255,255,255,.16);padding:3px 12px;border-radius:20px}
+#xp{height:6px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}#xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ee6d6,#ffd34e);transition:width .6s}
+.wrap{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:16px;max-width:1150px;margin:auto}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:10px}nav{display:flex;overflow-x:auto;gap:6px;position:sticky;top:0;z-index:5;padding:8px}nav h3{display:none}nav button{white-space:nowrap;width:auto!important;margin:0!important}}
+nav,.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(0,0,0,.18)}
+.card{animation:rise .5s ease both}
+nav{align-self:start}nav h3{margin:14px 4px 4px;font-size:.78rem;color:var(--ac);letter-spacing:.3px}
+nav button{display:block;width:100%;text-align:right;margin:3px 0;padding:8px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--fg);font:inherit;font-size:.88rem;cursor:pointer;transition:.2s;border-inline-start:3px solid transparent}
+nav button:hover{background:rgba(46,230,214,.1);border-inline-start-color:var(--ac)}
+nav button.on{background:linear-gradient(120deg,var(--ac),#3b8bff);color:#04121f;font-weight:700;box-shadow:0 0 22px rgba(46,230,214,.35)}
+h2{margin:.2rem 0 .6rem;font-size:1.12rem;font-weight:800}
+canvas{max-width:100%}
+label{font-size:.9rem;margin-inline-end:8px}
+select,input[type=range],textarea{font:inherit;padding:6px 10px;background:rgba(120,170,220,.1);color:var(--fg);border:1px solid var(--bd);border-radius:10px}
+select option{color:#10243a}
+.btn{background:linear-gradient(120deg,var(--ac2),#ff6b9d);color:#fff;border:0;border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;margin:4px 2px;box-shadow:0 6px 18px rgba(255,107,157,.25);transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.out{background:rgba(120,170,220,.08);border:1px dashed var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.95rem}
+.bar{height:22px;border-radius:11px;background:linear-gradient(90deg,var(--ac),#3b8bff);margin:4px 0;color:#04121f;font-size:.75rem;font-weight:700;padding:0 10px;line-height:22px;box-shadow:0 0 14px rgba(46,230,214,.2)}
+.q{margin:10px 0;padding:12px;border:1px solid var(--bd);border-radius:14px;background:rgba(120,170,220,.05)}
+.q button{display:block;width:100%;text-align:right;margin:5px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--fg);font:inherit;cursor:pointer;transition:.2s}
+.q button:hover{background:rgba(46,230,214,.12);border-color:var(--ac)}
+.q .ok{background:var(--ok);color:#04121f;border-color:var(--ok)}.q .no{background:var(--no);color:#fff;border-color:var(--no)}
+.note{font-size:.8rem;color:var(--mu)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:center;overflow:hidden}@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.big{font-size:1.7rem;margin:0 0 6px;background:linear-gradient(90deg,#2ee6d6,#ffd34e,#ff6b9d,#2ee6d6);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.chips span{display:inline-block;background:rgba(120,170,220,.14);border:1px solid var(--bd);border-radius:20px;padding:2px 12px;margin:2px;font-size:.85rem}
+.ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.ucard{text-align:right;border:1px solid var(--bd);border-radius:18px;padding:14px;color:var(--fg);font:inherit;cursor:pointer;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),var(--card));transition:.25s;animation:rise .6s ease both}
+.ucard:hover{transform:translateY(-4px);box-shadow:0 14px 34px color-mix(in srgb,var(--c) 35%,transparent)}
+.ucard .ic{font-size:1.8rem;display:block}.ucard b{display:block;margin:4px 0 2px;font-size:.95rem}.ucard small{color:var(--mu)}
+.pg{height:6px;border-radius:6px;background:rgba(120,170,220,.2);margin-top:8px;overflow:hidden}.pg i{display:block;height:100%;background:var(--c)}
+.lamp{width:56px;height:56px;border-radius:50%;margin:6px auto;border:3px solid var(--bd);background:#3a4756}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<header><div class="logo"><span>🧪</span><h1>مختبر الكيمياء الذكي<br><small>الصف العاشر • المنهاج الأردني • الفصل الأول</small></h1></div><div><div id="st"></div><div id="xp"><i></i></div></div></header>
+<div class="wrap"><nav id="nav"></nav><main id="m"></main></div>
+<script>
+const $=s=>document.querySelector(s);
+let pts=0,cur=0,raf=0,badges={},res={},tst=null,lastL=0,tUn=null,DB=null,USR=null,UID=null,IS_T=false;
+try{pts=+localStorage.getItem('cl_pts')||0;badges=JSON.parse(localStorage.getItem('cl_b')||'{}');res=JSON.parse(localStorage.getItem('cl_res')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('cl_pts',pts);localStorage.setItem('cl_b',JSON.stringify(badges));localStorage.setItem('cl_res',JSON.stringify(res))}catch(e){}sync()}
+let syncT=0,syncBusy=false;
+function sync(){if(!DB||!UID)return;clearTimeout(syncT);syncT=setTimeout(async()=>{if(syncBusy){sync();return}syncBusy=true;try{await DB.doc('students/'+UID).set({pts,badges:Object.keys(badges),res,ts:Date.now()})}catch(e){}syncBusy=false},2000)}
+function status(){$('#st').textContent='النقاط: '+pts+' | المستوى: '+(Math.floor(pts/30)+1)+' | الشارات: '+Object.keys(badges).length+(DB&&UID?' | ☁️':'');$('#xp i').style.width=(pts%30)/30*100+'%'}
+const sci=x=>{const [m,e]=x.toExponential(2).split('e');return m+' × 10<sup>'+(+e)+'</sup>'};
+function wl2rgb(w){let r=0,g=0,b=0;if(w>=380&&w<440){r=-(w-440)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=-(w-510)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=-(w-645)/65}else if(w<=750){r=1}return`rgb(${r*255|0},${g*255|0},${b*255|0})`}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+/* ---- أداة المشهد ثلاثي الأبعاد ---- */
+function stage(el,h){
+ let r;try{r=new THREE.WebGLRenderer({antialias:true})}catch(e){el.insertAdjacentHTML('beforeend','<p>المتصفح لا يدعم WebGL.</p>');return null}
+ const w=Math.min(el.clientWidth||560,640);r.setSize(w,h);r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x07111f);
+ const d=r.domElement;d.style.cssText='display:block;margin:8px auto;border-radius:12px;touch-action:none;max-width:100%';el.appendChild(d);
+ const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,w/h,.1,100),g=new THREE.Group();cam.position.z=12;
+ s.add(g,new THREE.AmbientLight(0xffffff,.55),new THREE.HemisphereLight(0x88ccff,0x221133,.5));
+ {const a=new Float32Array(900);for(let i=0;i<300;i++){const R=22+Math.random()*18,t=Math.random()*6.283,u=Math.acos(2*Math.random()-1);a.set([R*Math.sin(u)*Math.cos(t),R*Math.sin(u)*Math.sin(t),R*Math.cos(u)],i*3)}const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(a,3));s.add(new THREE.Points(gg,new THREE.PointsMaterial({size:.12,color:0x9fdcff})))}const L=new THREE.PointLight(0xffffff,1);L.position.set(6,8,10);s.add(L);
+ let dn=0,px=0,py=0;d.onpointerdown=e=>{dn=1;px=e.clientX;py=e.clientY};d.onpointerup=d.onpointerleave=()=>dn=0;
+ d.onpointermove=e=>{if(dn){g.rotation.y+=(e.clientX-px)*.01;g.rotation.x+=(e.clientY-py)*.01;px=e.clientX;py=e.clientY}};
+ d.onwheel=e=>{e.preventDefault();cam.position.z=Math.max(4,Math.min(18,cam.position.z+e.deltaY*.01))};
+ let rd=()=>r.render(s,cam);
+ const S={s,cam,g,r,d,el,w,h,setRd(f){rd=f},reset(){rd=()=>r.render(s,cam)},run(f){(function l(){f();rd();raf=requestAnimationFrame(l)})()}};
+ const vb=document.createElement('button');vb.className='btn';vb.textContent='🥽 وضع النظارة (VR)';vb.onclick=()=>enterVR(S);el.appendChild(vb);S.vb=vb;return S}
+const sp=(rad,col,x=0,y=0,z=0,op=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(rad,28,18),new THREE.MeshPhongMaterial({color:col,transparent:op<1,opacity:op,shininess:90,specular:0x666666}));m.position.set(x,y,z);return m};
+
+/* ---- المحاكاة 1: نظرية بور (انتقال الإلكترون والفوتون) ---- */
+function bohr(el){
+ const opt=[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('');
+ el.innerHTML=`<p>اختر مستوى البداية والنهاية لإلكترون ذرة الهيدروجين ثم اضغط «نفّذ الانتقال» لترى الفوتون المنبعث أو الممتص. اسحب المجسم لتدويره. (E<sub>n</sub> = −2.18×10<sup>−18</sup>/n² جول، h = 6.63×10<sup>−34</sup> J.s، c = 3×10<sup>8</sup> m/s)</p>
+ <label>من n=</label><select id="n1">${opt}</select><label>إلى n=</label><select id="n2">${opt}</select> <button class="btn" id="go">▶ نفّذ الانتقال</button>
+ <div id="sg"></div><div class="out" id="o">اختر انتقالاً.</div><div id="dg"></div><div id="spb"></div>
+ <p class="note">أنصاف الأقطار في المجسم للتوضيح وليست بمقياس رسم. طول موجة الفوتون المرسومة تتناسب مع طوله الموجي الحقيقي، وألوان الأشعة غير المرئية توضيحية.</p>`;
+ $('#n1').value=4;$('#n2').value=2;
+ const S=stage($('#sg'),340);if(!S)return;S.g.rotation.x=.55;const V=THREE.Vector3;
+ const halo=(c,s)=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+  const q=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));q.scale.set(s,s,1);return q};
+ const R=k=>.9+.7*k,rings=[],ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ for(let k=1;k<=6;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(R(k),.02,8,100),new THREE.MeshBasicMaterial({color:0x2b4560}));t.rotation.x=Math.PI/2;S.g.add(t);rings.push(t);
+  const lb=label3d('n='+k);lb.scale.set(.75,.75,1);lb.position.set(R(k)*Math.cos(.8),.05,R(k)*Math.sin(.8));S.g.add(lb)}
+ S.g.add(sp(.35,0xe8553d),halo('rgba(255,120,80,.8)',2.2));
+ const E=new THREE.Group();E.add(sp(.16,0x6ab7ff));const eh=halo('rgba(106,183,255,.9)',1.2);E.add(eh);S.g.add(E);
+ let rad=R(2),nc=2,ang=0,ph=null,phase='idle',t=0,fl=0,I=2,F=2,col='#fff',lam=0,e0=new V(),st0=new V(),spawned=false,jumped=false,last=performance.now();
+ function mkPhoton(c,l){const wl=Math.min(1.3,Math.max(.25,l/600)),L=3.4,pts=[];for(let i=0;i<=90;i++){const x=L*i/90;pts.push(new V(x-L/2,.24*Math.sin(6.283*x/wl)*Math.sin(Math.PI*x/L),0))}
+  const m=new THREE.MeshBasicMaterial({color:c,transparent:true}),tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),140,.05,6,false),m),g=new THREE.Group();const hl=halo('rgba(255,255,255,.55)',1.6);g.add(tube,hl);g.userData.m=m;g.userData.h=hl.material;return g}
+ function setPh(pos,dir,op){ph.position.copy(pos);ph.quaternion.setFromUnitVectors(new V(1,0,0),dir);ph.rotateX(performance.now()/260);ph.userData.m.opacity=op;ph.userData.h.opacity=op}
+ function killPh(){if(ph){S.g.remove(ph);ph=null}}
+ function jumpTo(u){rad=R(I)+(R(F)-R(I))*ez(u);nc=u>.5?F:I}
+ function dg(i,f,c,dE){const y=n=>10+170/(n*n),em=f<i,x=170;let s=`<svg viewBox="0 0 360 190" style="width:100%;max-width:420px;display:block;margin:6px auto"><text x="180" y="9" fill="var(--mu)" font-size="9" text-anchor="middle">مخطط مستويات الطاقة (بمقياس رسم)</text>`;
+  for(let n=1;n<=6;n++)s+=`<line x1="40" x2="300" y1="${y(n)}" y2="${y(n)}" stroke="${n==i||n==f?c:'#4a6a88'}" stroke-width="${n==i||n==f?2.5:1.2}"/>`;
+  s+=`<text x="304" y="${y(1)+3}" fill="var(--fg)" font-size="10">n=1</text><text x="304" y="${y(2)+3}" fill="var(--fg)" font-size="10">n=2</text><text x="304" y="${y(3)+3}" fill="var(--fg)" font-size="10">n=3</text><text x="304" y="${y(5)+3}" fill="var(--fg)" font-size="10">n=4…6</text>`;
+  if(i!=f){const y1=y(i),y2=y(f),d=y2>y1?-1:1;s+=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${c}"/></marker></defs><line x1="${x}" x2="${x}" y1="${y1}" y2="${y2}" stroke="${c}" stroke-width="3" marker-end="url(#ah)"/><path d="M${x+14} ${(y1+y2)/2-14} q6,-8 12,0 t12,0 t12,0" fill="none" stroke="${c}" stroke-width="2"/><text x="${x+14}" y="${(y1+y2)/2+14}" fill="var(--fg)" font-size="10">${em?'انبعاث':'امتصاص'}</text>`}
+  return s+'</svg>'}
+ function spb(l,c,vis){const p=Math.max(0,Math.min(1,(l-380)/370))*100;return `<div style="position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#7f00ff,#0000ff,#00ffff,#00ff00,#ffff00,#ff7f00,#f00);margin:8px 0 2px"><i style="position:absolute;top:-6px;left:${p}%;width:3px;height:28px;background:#fff;box-shadow:0 0 8px ${c};border-radius:2px"></i></div><div class="note" style="display:flex;justify-content:space-between"><span>380 nm</span><span>الطيف المرئي</span><span>750 nm</span></div>`+(vis?'':`<div class="note">الطول الموجي ${l.toFixed(0)} nm خارج الطيف المرئي (${l<380?'فوق بنفسجي':'تحت أحمر'}).</div>`)}
+ S.run(()=>{const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;ang+=.035;fl=Math.max(0,fl-dt*1.8);
+  rings.forEach((r,i)=>r.material.color.set(i+1==nc?0x3fd0c6:0x2b4560));
+  if(phase=='emit'){t+=dt;jumpTo(Math.max(0,Math.min(1,t/1.1)));E.position.set(rad*Math.cos(ang),0,rad*Math.sin(ang));
+   if(t>=0&&!spawned){spawned=true;fl=1;e0.copy(E.position);ph=mkPhoton(col,lam);S.g.add(ph)}
+   if(ph){const pt=t/3,dir=e0.clone().normalize();setPh(e0.clone().add(dir.clone().multiplyScalar(pt*10)),dir,pt>.7?Math.max(0,1-(pt-.7)/.3):1);if(pt>=1)killPh()}
+   if(t>3){phase='idle';killPh()}}
+  else if(phase=='absorb'){t+=dt;E.position.set(rad*Math.cos(ang),0,rad*Math.sin(ang));
+   if(!jumped){const pt=Math.min(1,Math.max(0,t)/1.6),d=E.position.clone().sub(st0);setPh(st0.clone().add(d.clone().multiplyScalar(ez(pt)*.98)),d.clone().normalize(),1);
+    if(t>=1.6){jumped=true;killPh();fl=1;t=0}}
+   else{jumpTo(Math.min(1,t/1.1));if(t>1.2)phase='idle'}}
+  else E.position.set(rad*Math.cos(ang),0,rad*Math.sin(ang));
+  eh.scale.setScalar(1.2+fl*2)});
+ $('#go').onclick=()=>{if(phase!='idle')return;const i=+$('#n1').value,f=+$('#n2').value;if(i==f){$('#o').textContent='اختر مستويين مختلفين.';return}
+  I=i;F=f;rad=R(i);nc=i;const dE=2.18e-18*Math.abs(1/(i*i)-1/(f*f)),nu=dE/6.63e-34;lam=3e8/nu*1e9;const em=f<i,vis=lam>=380&&lam<=750;
+  col=vis?wl2rgb(lam):(lam<380?'#b388ff':'#ff6a5a');spawned=false;jumped=false;
+  if(em){phase='emit';t=-.6}else{phase='absorb';t=-.4;const dr=new V(Math.cos(ang),0,Math.sin(ang));st0.copy(dr).multiplyScalar(R(i)+10).add(new V(0,2,0));ph=mkPhoton(col,lam);S.g.add(ph)}
+  $('#o').innerHTML=`<b>${em?'انبعاث فوتون (عودة الإلكترون إلى مستوى أقل طاقة)':'امتصاص فوتون (إثارة الإلكترون إلى مستوى أعلى)'}</b><br>|ΔE| = ${sci(dE)} J<br>التردد ν = ${sci(nu)} Hz<br>الطول الموجي λ = ${lam.toFixed(0)} nm`;
+  $('#dg').innerHTML=dg(i,f,col,dE);$('#spb').innerHTML=spb(lam,col,vis)}}
+
+/* ---- المحاكاة 2: التوزيع الإلكتروني ---- */
+const EL='H هيدروجين,He هيليوم,Li ليثيوم,Be بريليوم,B بورون,C كربون,N نتروجين,O أكسجين,F فلور,Ne نيون,Na صوديوم,Mg مغنيسيوم,Al ألمنيوم,Si سيليكون,P فسفور,S كبريت,Cl كلور,Ar أرجون,K بوتاسيوم,Ca كالسيوم'.split(',');
+function label3d(t){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.font='bold 56px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,64,68);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(1.3,1.3,1);return s}
+function config(el){
+ el.innerHTML=`<p>حرّك المؤشر لاختيار العدد الذري (1–20) وراقب ملء الأفلاك وفق مبدأ أوفباو وقاعدة هوند (السهمان لأعلى ولأسفل يمثلان اتجاهي الغزل). يمكنك أيضاً اختيار الأيون الذي يكوّنه العنصر لترى كيف يشبه توزيعه توزيع غاز نبيل. اسحب المجسم لتدويره.</p><input type="range" id="z" min="1" max="20" value="8" style="width:100%"><select id="ct"></select><div id="sg"></div><div id="r"></div>`;
+ const S=stage($('#sg'),320);if(!S)return;S.cam.position.z=10;
+ const subs=[['1s',1],['2s',1],['2p',3],['3s',1],['3p',3],['4s',1]],ION={3:1,4:2,7:-3,8:-2,9:-1,11:1,12:2,13:3,16:-2,17:-1,19:1,20:2},NG={2:'He',10:'Ne',18:'Ar'};
+ const arrow=(up,x,y)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(.13,.5,12),new THREE.MeshPhongMaterial({color:up?0xffe27a:0x6ab7ff}));m.position.set(x,y,.15);if(!up)m.rotation.z=Math.PI;S.g.add(m)};
+ const ion=(sy,q)=>sy+(Math.abs(q)>1?'<sup>'+Math.abs(q)+(q>0?'+':'−')+'</sup>':'<sup>'+(q>0?'+':'−')+'</sup>');
+ function opts(){const z=+$('#z').value,q=ION[z],sy=EL[z-1].split(' ')[0];$('#ct').innerHTML='<option value="0">ذرة متعادلة</option>'+(q?`<option value="${q}">أيون ${sy}${Math.abs(q)>1?Math.abs(q):''}${q>0?'+':'−'}</option>`:'')}
+ function show(){const z=+$('#z').value,q=+$('#ct').value||0,n=z-q;let rem=n,last=0,val=0;const fill=[];
+  subs.forEach(([nm,o])=>{const e=Math.min(rem,2*o);rem-=e;if(e){fill.push([nm,o,e]);last=Math.max(last,+nm[0])}});
+  while(S.g.children.length)S.g.remove(S.g.children[0]);let s='',cum=0,sh='',core=0;
+  Object.keys(NG).forEach(k=>{if(+k<n||(+k==n&&q))core=Math.max(core,+k)});
+  subs.forEach(([nm,o],idx)=>{const y=2.4-idx*.9,f=fill.find(a=>a[0]==nm),ee=f?f[2]:0;if(f){s+=nm+'<sup>'+ee+'</sup> ';if(+nm[0]==last)val+=ee;cum+=ee;if(cum>core)sh+=nm+'<sup>'+ee+'</sup> '}
+   const lb=label3d(nm);lb.position.set(-3.2,y,0);S.g.add(lb);
+   for(let k=0;k<o;k++){const x=-1.5+k*1.1,b=new THREE.Mesh(new THREE.BoxGeometry(.9,.8,.1),new THREE.MeshPhongMaterial({color:0x2b4560}));b.position.set(x,y,0);S.g.add(b);
+    const up=k<ee,dn=ee>o&&k<ee-o;if(up&&dn){arrow(true,x-.17,y);arrow(false,x+.17,y)}else if(up)arrow(true,x,y)}});
+  const [sym,nm]=EL[z-1].split(' ');
+  let grp=z<=2?z:(z<=4?z-2:z<=10?z+8:z<=12?z-10:z<=18?z:z-18);if(z==2)grp=18;
+  const short=core?'['+NG[core]+'] '+sh:'';
+  $('#r').innerHTML=`<h2>${q?ion(sym,q):sym} – ${nm} (Z = ${z}${q?'، عدد الإلكترونات = '+n:''})</h2><div class="out">التوزيع الإلكتروني: <b>${s}</b>${short?'<br>بدلالة الغاز النبيل: <b>'+short+'</b>':''}<br>المستويات الرئيسة الممتلئة: ${last}${q?'':' ← الدورة '+last}<br>إلكترونات المستوى الخارجي: ${val}${q?'':'<br>المجموعة: '+grp}${q&&NG[n]?'<br>يشبه توزيع الغاز النبيل <b>'+NG[n]+'</b>':''}</div>`}
+ $('#z').oninput=()=>{opts();show()};$('#ct').onchange=show;opts();show();S.run(()=>{S.g.rotation.y=Math.sin(Date.now()/1800)*.35})}
+
+/* ---- المحاكاة 3: حجم الذرة والأيون (الشكل 10 في الكتاب، pm) ---- */
+const RD=[['Li','ليثيوم',1,134,90],['Na','صوديوم',1,154,116],['K','بوتاسيوم',1,196,152],['Mg','مغنيسيوم',2,130,86],['Ca','كالسيوم',2,174,114],['Al','ألمنيوم',3,118,68],['O','أكسجين',-2,73,126],['S','كبريت',-2,102,170],['F','فلور',-1,71,119],['Cl','كلور',-1,99,167]];
+function radius(el){
+ el.innerHTML=`<p>قارن بين حجم الذرة (برتقالي) وأيونها (أزرق مخضر) بنموذج ثلاثي الأبعاد مرسوم بنسبة القيم من الشكل 10 (بوحدة pm). اسحب لتدوير المجسم.</p><select id="e">${RD.map((d,i)=>`<option value="${i}">${d[0]} – ${d[1]}</option>`).join('')}</select><div id="sg"></div><div id="r"></div>`;
+ const S=stage($('#sg'),280);if(!S)return;let A,I;
+ function show(){const [s,n,ch,a,i]=RD[+$('#e').value];const cat=ch>0;
+  while(S.g.children.length)S.g.remove(S.g.children[0]);
+  const ra=a/60,ri=i/60;A=sp(ra,0xe07a1f,-3.6,0,0,.9);I=sp(ri,0x3fd0c6,3.6,0,0,.9);S.g.add(A,I);
+  const ion2=cat?s+'<sup>'+(ch>1?ch:'')+'+</sup>':s+'<sup>'+(ch<-1?-ch:'')+'−</sup>';
+  $('#r').innerHTML=`<div class="bar" style="width:${a/2.2}%;background:var(--ac2)">ذرة ${s}: ${a} pm</div><div class="bar" style="width:${i/2.2}%">أيون ${ion2}: ${i} pm</div>
+  <div class="out">${cat?`الأيون الموجب <b>أصغر</b> من ذرته: تفقد الذرة إلكترونات التكافؤ فتقل المستويات الرئيسة الممتلئة وتتناقص التنافرات بين الإلكترونات.`:`الأيون السالب <b>أكبر</b> من ذرته: يزداد عدد الإلكترونات فيزداد التنافر بينها ويكبر الحجم.`}</div>`}
+ $('#e').onchange=show;show();S.run(()=>{S.g.rotation.y+=.004})}
+
+/* ---- المحاكاة 4: تكوّن الرابطة الأيونية (انتقال الإلكترونات) ---- */
+const MT={Na:['صوديوم',1],K:['بوتاسيوم',1],Mg:['مغنيسيوم',2],Ca:['كالسيوم',2],Al:['ألمنيوم',3]},NM={F:['فلوريد',1],Cl:['كلوريد',1],O:['أكسيد',2],S:['كبريتيد',2]};
+function glow(c,s){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+ const q=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));q.scale.set(s,s,1);return q}
+function txt3d(t,c,sz){const cv=document.createElement('canvas');cv.width=256;cv.height=128;const x=cv.getContext('2d');x.fillStyle=c;x.font='bold '+sz+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,66);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));s.scale.set(2,1,1);s.renderOrder=5;return s}
+function ionic(el){
+ el.innerHTML=`<p>اختر فلزاً ولا فلزاً ثم اضغط «نفّذ تكوّن الرابطة» لترى الإلكترونات تنتقل من الذرة الفلزية إلى ذرة اللافلز، فتتحول الذرتان إلى أيونين متجاذبين. اسحب المجسم لتدويره.</p><label>الفلز</label><select id="m1">${Object.keys(MT).map(k=>`<option>${k}</option>`).join('')}</select><label>اللافلز</label><select id="m2">${Object.keys(NM).map(k=>`<option>${k}</option>`).join('')}</select>
+ <button class="btn" id="rn">▶ نفّذ تكوّن الرابطة</button> <button class="btn" id="v2" style="background:var(--mu)">البلورة الأيونية</button> <button class="btn" id="v1" style="background:var(--mu)">إعادة الذرات</button><div id="sg"></div><div class="out" id="o"></div>`;
+ $('#m1').value='Na';$('#m2').value='Cl';
+ const S=stage($('#sg'),340);if(!S)return;S.cam.position.z=12;const V=THREE.Vector3,ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,SUP=['','','²','³'];
+ let mode=1,T=-1,els=[],mets=[],nons=[],Tl=0,done=false,last=performance.now(),mid=null;
+ const info=()=>{const m=$('#m1').value,x=$('#m2').value;return[m,x,MT[m][1],NM[x][1]]};
+ function atom(px,py,col,cr,rr,sym,ion){const G=new THREE.Group();G.position.set(px,py,0);const core=sp(cr,col),ring=new THREE.Mesh(new THREE.TorusGeometry(rr,.02,8,80),new THREE.MeshBasicMaterial({color:0x5a8fb8,transparent:true})),hl=glow('rgba(255,255,255,.35)',3.2),s1=txt3d(sym,'#fff',64),s2=txt3d(ion,'#fff',60);
+  s1.position.set(0,0,.7);s2.position.set(0,-2,0);s2.visible=false;G.add(hl,core,ring,s1,s2);G.userData={core,ring,hl,s1,s2,fl:0};S.g.add(G);return G}
+ function build(){const[m,x,a,b]=info(),g=gcd(a,b),nm=b/g,na=a/g;while(S.g.children.length)S.g.remove(S.g.children[0]);els=[];mets=[];nons=[];T=-1;done=false;S.g.rotation.set(0,0,0);S.g.scale.setScalar(1);
+  if(mode==2){S.cam.position.z=11;if(a==b){for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){const c=((i+j+k)&1)==0;S.g.add(c?sp(.4,0xe8553d,i*1.5,j*1.5,k*1.5):sp(.68,0x3fd0c6,i*1.5,j*1.5,k*1.5))}}return}
+  S.cam.position.z=12;S.g.rotation.x=.12;if(nm>1||na>1)S.g.scale.setScalar(.82);
+  for(let i=0;i<nm;i++)mets.push(atom(-3.6,(i-(nm-1)/2)*3.4,0xe8553d,.5,1.25,m,m+SUP[a]+'⁺'));
+  for(let j=0;j<na;j++){const G=atom(3.6,(j-(na-1)/2)*3.4,0x3fd0c6,.6,1.35,x,x+SUP[b]+'⁻'),sl=[];for(let s=0;s<8;s++){const t=6.283*s/8+.39;sl.push(t)}
+   sl.sort((p,q)=>Math.abs(Math.atan2(Math.sin(p-Math.PI),Math.cos(p-Math.PI)))-Math.abs(Math.atan2(Math.sin(q-Math.PI),Math.cos(q-Math.PI))));
+   G.userData.gh=[];sl.forEach((t,s)=>{const pos=new V(1.35*Math.cos(t),1.35*Math.sin(t),0);if(s<b){const gh=sp(.12,0xffe27a,pos.x,pos.y,0,.3);G.add(gh);G.userData.gh.push({gh,pos})}else{const e=sp(.12,0xffe27a,pos.x,pos.y,0);G.add(e)}});G.userData.n=0;nons.push(G)}
+  let kk=0;mets.forEach(G=>{for(let k=0;k<a;k++,kk++){const t=(k-(a-1)/2)*.55,loc=new V(1.25*Math.cos(t),1.25*Math.sin(t),0),e=sp(.13,0xfff59d);e.add(glow('rgba(255,245,157,.8)',.9));e.position.copy(loc);G.add(e);
+    const T2=nons[kk%na],d=T2.userData.gh[T2.userData.n++];els.push({m:e,from:G,to:T2,loc,dl:d.pos,gh:d.gh,ts:.5+kk*.5,dur:1.1,fl:0,arr:0})}});
+  Tl=Math.max(...els.map(q=>q.ts+q.dur));mid=glow('rgba(255,240,170,.9)',.1);mid.position.set(0,0,0);S.g.add(mid)}
+ function show(){const[m,x,a,b]=info(),g=gcd(a,b),nm=b/g,nx=a/g;build();
+  $('#o').innerHTML=`${m} يفقد ${a} إلكترون(ات) ← <b>${m}<sup>${a>1?a:''}+</sup></b><br>${x} يكسب ${b} إلكترون(ات) ← <b>${x}<sup>${b>1?b:''}−</sup></b><br>الصيغة: <b>${m}${nm>1?'<sub>'+nm+'</sub>':''}${x}${nx>1?'<sub>'+nx+'</sub>':''}</b> – ${NM[x][0]} ${MT[m][0]}<br><span class="note">مجموع الشحنات = ${a*nm} − ${b*nx} = 0</span>`+(mode==2?(a==b?'<br>في هذه البلورة يحيط بكل أيون موجب ستة أيونات سالبة (الأيونات الموجبة أصغر حجماً).':'<br>عرض البلورة المكعبة هنا مخصص للمركبات ذات الشحنتين المتساويتين فقط.'):'')}
+ ['m1','m2'].forEach(i=>$('#'+i).onchange=()=>{mode=1;show()});$('#v1').onclick=()=>{mode=1;show()};$('#v2').onclick=()=>{mode=2;show()};$('#rn').onclick=()=>{mode=1;show();T=0};show();
+ S.run(()=>{const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;if(mode==2){S.g.rotation.y+=.004;return}
+  [...mets,...nons].forEach(G=>{const u=G.userData;u.fl=Math.max(0,u.fl-dt*1.6);u.hl.scale.setScalar(3.2+u.fl*2.4)});
+  if(T<0)return;T+=dt;
+  els.forEach(q=>{if(q.arr)return;const u=(T-q.ts)/q.dur;if(u<=0)return;
+   if(!q.fl){q.fl=1;q.from.remove(q.m);S.g.add(q.m)}
+   const p0=q.from.position.clone().add(q.loc),p2=q.to.position.clone().add(q.dl),p1=p0.clone().add(p2).multiplyScalar(.5).add(new V(0,2.4,1.4)),w=ez(Math.min(1,u));
+   q.m.position.set((1-w)*(1-w)*p0.x+2*(1-w)*w*p1.x+w*w*p2.x,(1-w)*(1-w)*p0.y+2*(1-w)*w*p1.y+w*w*p2.y,(1-w)*(1-w)*p0.z+2*(1-w)*w*p1.z+w*w*p2.z);
+   if(u>=1){q.arr=1;S.g.remove(q.m);q.to.add(q.m);q.m.position.copy(q.dl);q.gh.visible=false;q.to.userData.fl=1;q.from.userData.fl=.6}});
+  if(T>Tl){const u=Math.min(1,(T-Tl)/1),w=ez(u);mets.forEach(G=>{const d=G.userData;d.core.scale.setScalar(1-.38*w);d.ring.material.opacity=1-w;d.s1.visible=false;d.s2.visible=u>.4});
+   nons.forEach(G=>{const d=G.userData;G.children.forEach(c=>{});d.ring.scale.setScalar(1+.12*w);d.s1.visible=false;d.s2.visible=u>.4})}
+  if(T>Tl+1.1){const w=ez(Math.min(1,(T-Tl-1.1)/1.4));mets.forEach(G=>G.position.x=-3.6+2.4*w);nons.forEach(G=>G.position.x=3.6-2.4*w);mid.scale.setScalar(.1+2.6*Math.sin(w*Math.PI));
+   if(w>=1&&!done){done=true;$('#o').insertAdjacentHTML('beforeend','<br><b>انتقلت الإلكترونات فتكوّن أيونان مختلفان في الشحنة يتجاذبان بقوة كهروستاتيكية، وهذه هي الرابطة الأيونية.</b>')}}})}
+
+/* ---- المحاكاة 5: خصائص المركبات والفلزات (ثلاثية الأبعاد) ---- */
+function conduct(el){
+ el.innerHTML=`<style>.tb{width:100%;border-collapse:collapse;font-size:.82rem}.tb td,.tb th{border:1px solid var(--bd);padding:4px 6px;text-align:center}</style>
+ <p>تجربة افتراضية (إرشادات السلامة: معطف المختبر، قفازان، نظارة واقية). اختر المادة وحالتها وراقب المصباح، واسحب المجسم لتدويره.</p>
+ <select id="cm"><option value="ns">ملح الطعام NaCl صلب</option><option value="nl">محلول NaCl في الماء</option><option value="gs">سكر الجلوكوز صلب</option><option value="gl">محلول سكر الجلوكوز</option><option value="br">هشاشة البلورة الأيونية</option><option value="mt">قابلية الفلز للطرق والسحب</option></select> <button class="btn" id="bt" style="display:none"></button>
+ <div id="sg"></div><div class="out" id="o"></div>
+ <h2>درجات الانصهار</h2><div class="bar" style="width:${801/30}%">NaCl: 801 °C</div><div class="bar" style="width:${2852/30}%;background:var(--ac2)">MgO: 2852 °C</div>
+ <p class="note">MgO أعلى انصهاراً لأن شحنات أيوناته (Mg²⁺ وO²⁻) أكبر من شحنات Na⁺ وCl⁻ فتزداد قوى التجاذب.</p>
+ <h2>مقارنة بين المركبات (الجدول 4)</h2><table class="tb"><tr><th>الخاصية</th><th>أيونية</th><th>تساهمية</th></tr><tr><td>درجات الانصهار والغليان</td><td>عالية</td><td>منخفضة غالباً</td></tr><tr><td>التطاير</td><td>غير متطايرة</td><td>متطايرة (البسيطة)</td></tr><tr><td>الذائبية في الماء</td><td>تذوب</td><td>لا تذوب غالباً</td></tr><tr><td>التوصيل (صلب)</td><td>غير موصلة</td><td>غير موصلة</td></tr><tr><td>التوصيل (محلول)</td><td>موصلة</td><td>غير موصلة بوجه عام</td></tr></table>`;
+ const S=stage($('#sg'),320);if(!S)return;S.cam.position.z=10;S.g.rotation.x=.3;
+ const B=new THREE.Group(),D=new THREE.Group();S.g.add(B,D);
+ B.add(new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,3.4,32,1,true),new THREE.MeshPhongMaterial({color:0x9ad0ff,transparent:true,opacity:.18,side:THREE.DoubleSide})));
+ [-1.4,1.4].forEach(x=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,4.4,12),new THREE.MeshPhongMaterial({color:0x333333}));r.position.set(x,.6,0);B.add(r)});
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(.5,24,16),new THREE.MeshBasicMaterial({color:0x3a4756}));lamp.position.set(0,3.4,0);B.add(lamp);
+ const cat=0xe8553d,an=0x4cd07a,gl=0xeceff1,rnd=(a,b)=>a+Math.random()*(b-a);
+ let mode,mv=[],top=[],all=[],sh=0,tgt=0;
+ const T={ns:'المصباح لا يضيء: الأيونات مقيّدة في أماكنها داخل البلورة الصلبة بقوى تجاذب قوية فلا تتحرك، فلا يمر التيار.',nl:'المصباح يضيء: عند الإذابة تتحرر الأيونات وتتحرك في المحلول فتوصل التيار الكهربائي.',gs:'المصباح لا يضيء: الجلوكوز مركب تساهمي (جزيئي) لا يحتوي أيونات.',gl:'المصباح لا يضيء: محلول الجلوكوز يحتوي جزيئات متعادلة لا أيونات، فلا يوصل التيار.',br:'بلورة أيونية: كل أيون يحيط به أيونات مخالفة له في الشحنة. اضغط على الطبقة العلوية.',mt:'بلورة فلزية: أيونات موجبة يحيط بها بحر من الإلكترونات الحرة. اضغط على الطبقة العلوية.'};
+ function mover(c,r,l){const m=sp(r,c,rnd(-l[0],l[0]),rnd(-l[1],l[1]),rnd(-l[2],l[2]));m.l=l;m.v=new THREE.Vector3(rnd(-.5,.5),rnd(-.5,.5),rnd(-.5,.5)).multiplyScalar(.05);D.add(m);mv.push(m)}
+ function build(){while(D.children.length)D.remove(D.children[0]);mv=[];top=[];all=[];sh=0;tgt=0;mode=$('#cm').value;const br=mode=='br'||mode=='mt';
+  B.visible=!br;$('#bt').style.display=br?'':'none';$('#bt').textContent='اضغط على الطبقة العلوية';lamp.material.color.set(mode=='nl'?0xffe27a:0x3a4756);
+  if(mode=='ns'||mode=='gs')for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++){const c=((i+j+k)&1)==0,x=(i-1)*.8,y=-1.2+j*.8,z=(k-1)*.8;D.add(mode=='gs'?sp(.3,gl,x,y,z):c?sp(.22,cat,x,y,z):sp(.34,an,x,y,z))}
+  if(mode=='nl')for(let n=0;n<14;n++){mover(cat,.2,[1.8,1.3,1.5]);mover(an,.3,[1.8,1.3,1.5])}
+  if(mode=='gl')for(let n=0;n<12;n++)mover(gl,.3,[1.8,1.3,1.5]);
+  if(br)for(let i=0;i<4;i++)for(let j=0;j<2;j++)for(let k=0;k<3;k++){const c=mode=='mt'||((i+j+k)&1)==0,x=(i-1.5)*.9,m=sp(c?.3:.4,c?cat:an,x,j?.45:-.45,(k-1)*.9);m.userData.bx=x;D.add(m);all.push(m);if(j)top.push(m)}
+  if(mode=='mt')for(let n=0;n<40;n++)mover(0xffe27a,.07,[2.4,1.1,1.6]);
+  $('#o').textContent=T[mode]}
+ $('#cm').onchange=build;
+ $('#bt').onclick=()=>{tgt=tgt?0:.9;$('#bt').textContent=tgt?'أعد الطبقة إلى مكانها':'اضغط على الطبقة العلوية';
+  if(mode=='br')all.forEach(m=>m.material.emissive.set(tgt?0x770000:0));
+  $('#o').textContent=!tgt?T[mode]:mode=='br'?'أُزيحت الطبقة العلوية بمقدار أيون واحد فتقابلت أيونات متماثلة في الشحنة وتنافرت (اللون الأحمر)، فتتشقق البلورة: لذلك البلورات الأيونية هشّة.':'انزلقت صفوف الأيونات الموجبة بعضها فوق بعض، لكن بحر الإلكترونات ما زال يحيط بها فلا تتكسر البلورة: لذلك تكون الفلزات قابلة للطرق والسحب.'};
+ build();S.run(()=>{sh+=(tgt-sh)*.1;top.forEach(m=>m.position.x=m.userData.bx+sh);mv.forEach(m=>{m.position.add(m.v);['x','y','z'].forEach((k,i)=>{if(Math.abs(m.position[k])>m.l[i])m.v[k]*=-1})});S.g.rotation.y+=.003})}
+
+/* ---- المحاكاة 6: كتابة الصيغ الكيميائية وتسميتها (الجدولان 5 و6) ---- */
+const CT={Na:['Na',1,'الصوديوم'],K:['K',1,'البوتاسيوم'],Li:['Li',1,'الليثيوم'],Ag:['Ag',1,'الفضة'],NH4:['NH<sub>4</sub>',1,'الأمونيوم',1],Mg:['Mg',2,'المغنيسيوم'],Ca:['Ca',2,'الكالسيوم'],Zn:['Zn',2,'الخارصين'],Cu:['Cu',2,'النحاس'],Ni:['Ni',2,'النيكل'],Fe2:['Fe',2,'الحديد (II)'],Al:['Al',3,'الألمنيوم'],Fe3:['Fe',3,'الحديد (III)']};
+const AN2={F:['F',1,'فلوريد'],Cl:['Cl',1,'كلوريد'],Br:['Br',1,'بروميد'],O:['O',2,'أكسيد'],S:['S',2,'كبريتيد'],OH:['OH',1,'هيدروكسيد',1],NO3:['NO<sub>3</sub>',1,'نترات',1],CO3:['CO<sub>3</sub>',2,'كربونات',1],SO4:['SO<sub>4</sub>',2,'كبريتات',1],PO4:['PO<sub>4</sub>',3,'فوسفات',1]};
+function formula(el){
+ el.innerHTML=`<p>اختر الأيون الموجب والأيون السالب لترى خطوات كتابة الصيغة (تبديل التكافؤ ثم القسمة على القاسم المشترك) وعدد الأيونات في نموذج ثلاثي الأبعاد.</p><label>الأيون الموجب</label><select id="fc">${Object.keys(CT).map(k=>`<option value="${k}">${CT[k][2]}</option>`).join('')}</select> <label>الأيون السالب</label><select id="fa">${Object.keys(AN2).map(k=>`<option value="${k}">${AN2[k][2]}</option>`).join('')}</select><div id="sg"></div><div class="out" id="o"></div>`;
+ $('#fc').value='Ca';$('#fa').value='SO4';
+ const S=stage($('#sg'),200);if(!S)return;S.cam.position.z=9;
+ const fm=(s,p,n)=>n==1?s:(p?'('+s+')':s)+'<sub>'+n+'</sub>';
+ function show(){const c=CT[$('#fc').value],a=AN2[$('#fa').value],ac=c[1],aa=a[1],g=gcd(ac,aa),nc=aa/g,na=ac/g;
+  while(S.g.children.length)S.g.remove(S.g.children[0]);const n=nc+na;
+  for(let i=0;i<n;i++)S.g.add(i<nc?sp(.5,0xe8553d,(i-(n-1)/2)*1.6):sp(.7,0x4cd07a,(i-(n-1)/2)*1.6));
+  const raw=fm(c[0],c[3],aa)+fm(a[0],a[3],ac);
+  $('#o').innerHTML=`1) الاسم: <b>${a[2]} ${c[2]}</b><br>2) الأيونان: ${c[0]}<sup>${ac>1?ac:''}+</sup> و ${a[0]}<sup>${aa>1?aa:''}−</sup><br>3) تبديل التكافؤ: ${raw}<br>4) ${g>1?'القسمة على القاسم المشترك '+g:'لا يوجد قاسم مشترك'}<br>5) الصيغة النهائية: <b>${fm(c[0],c[3],nc)}${fm(a[0],a[3],na)}</b><br><span class="note">مجموع الشحنات: ${nc} × (+${ac}) + ${na} × (−${aa}) = 0</span>`}
+ $('#fc').onchange=show;$('#fa').onchange=show;show();S.run(()=>{S.g.rotation.y+=.006})}
+
+/* ---- المحاكاة: تركيب لويس (ثلاثية الأبعاد) ---- */
+function lewis(el){
+ el.innerHTML=`<p>اقترح العالم جيلبرت لويس عام 1902 تمثيل إلكترونات التكافؤ بنقطة لكل إلكترون حول رمز العنصر. اختر عنصراً (من 1 إلى 20) واسحب النموذج لتدويره.</p><select id="lz">${EL.map((e,i)=>`<option value="${i}">${i+1} – ${e.split(' ')[1]} (${e.split(' ')[0]})</option>`).join('')}</select><div id="sg"></div><div class="out" id="o"></div>
+ <div class="out">عدد الروابط التي تكوّنها الذرة: H = 1 ، O = 2 ، N = 3 ، C = 4 (مثل H–C و O=C و N≡N).</div>`;
+ $('#lz').value=16;
+ const S=stage($('#sg'),260);if(!S)return;S.cam.position.z=7;
+ function lab(t){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.font='bold 64px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,64,68);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(1.6,1.6,1);s.position.z=.9;return s}
+ function show(){const z=+$('#lz').value+1,[sym,nm]=EL[z-1].split(' ');let rem=z,last=0,val=0,cfg='';const fill=[];
+  [['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2]].forEach(([n,c])=>{const e=Math.min(rem,c);rem-=e;if(e){fill.push([n,e]);last=Math.max(last,+n[0]);cfg+=n+'<sup>'+e+'</sup> '}});
+  fill.forEach(([n,e])=>{if(+n[0]==last)val+=e});
+  while(S.g.children.length)S.g.remove(S.g.children[0]);S.g.add(sp(.7,0x2b4560),lab(sym));
+  const sd=[[0,1],[1,0],[0,-1],[-1,0]],cnt=[0,0,0,0];
+  for(let i=0;i<val;i++){const s=z==2?0:i%4;cnt[s]++}
+  const used=[0,0,0,0];
+  for(let i=0;i<val;i++){const s=z==2?0:i%4,[dx,dy]=sd[s],k=used[s]++,o=cnt[s]==2?(k?.22:-.22):0;
+   S.g.add(sp(.14,0xffe27a,dx*1.3+(-dy)*o,dy*1.3+dx*o,0))}
+  $('#o').innerHTML=`<b>${sym} – ${nm}</b> (Z = ${z})<br>التوزيع الإلكتروني: ${cfg}<br>إلكترونات التكافؤ = ${val} ← ${val} نقاط حول الرمز`}
+ $('#lz').onchange=show;show();S.run(()=>{S.g.rotation.y=Math.sin(Date.now()/1500)*.5})}
+
+/* ---- المحاكاة: النموذج الموجي (أفلاك ثلاثية الأبعاد وأعداد الكم) ---- */
+function wave(el){
+ el.innerHTML=`<p>وضع شرودنغر النموذج الميكانيكي الموجي: يوجد الإلكترون في منطقة تشبه السحابة حول النواة تسمى الفلك. اختر عرضاً واسحب المجسم لتدويره.</p>
+ <select id="ob"><option value="s">الفلك s (كروي)</option><option value="c">السحابة الإلكترونية لفلك 1s</option><option value="x">الفلك px</option><option value="y">الفلك py</option><option value="z">الفلك pz</option><option value="p">أفلاك p الثلاثة معاً</option></select>
+ <div id="sg"></div><div class="out" id="ot"></div>
+ <h2>أعداد الكم والسعة</h2><label>المستوى الرئيس n =</label><select id="nq">${[1,2,3,4].map(k=>`<option>${k}</option>`).join('')}</select><div class="out" id="oq"></div>
+ <p class="note">أشكال الأفلاك d وf أكثر تعقيداً ولم أبنِها بعد.</p>`;
+ const S=stage($('#sg'),300);if(!S)return;S.cam.position.z=7;
+ const lobe=(ax,col)=>[1,-1].forEach(sg=>{const m=sp(1,col,0,0,0,.75),v=[.7,.7,.7];v[ax]=1.3;m.scale.set(...v);m.position.setComponent(ax,sg*1.3);S.g.add(m)});
+ function show(){const v=$('#ob').value;while(S.g.children.length)S.g.remove(S.g.children[0]);S.g.add(sp(.1,0xe8553d));let t='';
+  if(v=='s'){S.g.add(sp(2,0x6ab7ff,0,0,0,.35));t='الفلك s كروي الشكل. يتكون المستوى الفرعي s من فلك واحد ويتسع لإلكترونين.'}
+  else if(v=='c'){const N=1800,a=new Float32Array(N*3);for(let i=0;i<N;i++){const r=-(Math.log(Math.random())+Math.log(Math.random())+Math.log(Math.random()))/2*1.6,c=2*Math.random()-1,f=6.2832*Math.random(),s=Math.sqrt(1-c*c);a.set([r*s*Math.cos(f),r*c,r*s*Math.sin(f)],i*3)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));S.g.add(new THREE.Points(g,new THREE.PointsMaterial({size:.05,color:0x6ab7ff})));t='كل نقطة تمثل موضعاً محتملاً للإلكترون: الكثافة أكبر قرب النواة. الفلك هو المنطقة التي يرجح وجود الإلكترون فيها.'}
+  else if(v=='p'){lobe(0,0xe8553d);lobe(1,0x4cd07a);lobe(2,0x6ab7ff);t='أفلاك p الثلاثة (px وpy وpz) متعامدة، متماثلة في الشكل والحجم والطاقة ومختلفة في الاتجاه. تتسع معاً لـ 6 إلكترونات.'}
+  else{lobe('xyz'.indexOf(v),{x:0xe8553d,y:0x4cd07a,z:0x6ab7ff}[v]);t='فلك p${v} على شكل فصين (∞) على المحور '+v+'. المستوى الفرعي p يتكون من 3 أفلاك.'.replace('${v}',v)}
+  $('#ot').textContent=t}
+ function calc(){const n=+$('#nq').value,L=['s','p','d','f'].slice(0,n),c={s:1,p:3,d:5,f:7};
+  $('#oq').innerHTML=`المستويات الفرعية: <b>${L.join(', ')}</b> (عددها ${n})<br>أفلاك كل مستوى: ${L.map(l=>l+' = '+c[l]).join(' ، ')}<br>عدد الأفلاك = n² = <b>${n*n}</b><br>السعة القصوى من الإلكترونات = 2n² = <b>${2*n*n}</b>`}
+ $('#ob').onchange=show;$('#nq').onchange=calc;show();calc();S.run(()=>{S.g.rotation.y+=.005})}
+
+/* ---- المحاكاة: الرابطة التساهمية والفلزية (ثلاثية الأبعاد) ---- */
+const AT={H:[0xffffff,.28],C:[0x555555,.45],O:[0xe8553d,.42],N:[0x4a7bff,.42],Cl:[0x4cd07a,.55]};
+const MOL={
+ H2:{n:'جزيء الهيدروجين H₂',a:[['H',-.37,0,0],['H',.37,0,0]],b:[[0,1,1]]},
+ HCl:{n:'جزيء كلوريد الهيدروجين HCl',a:[['H',-.64,0,0],['Cl',.64,0,0]],b:[[0,1,1]]},
+ H2O:{n:'جزيء الماء H₂O',a:[['O',0,0,0],['H',-.76,.59,0],['H',.76,.59,0]],b:[[0,1,1],[0,2,1]]},
+ NH3:{n:'جزيء الأمونيا NH₃',a:[['N',0,0,0],['H',.94,-.33,0],['H',-.47,-.33,.82],['H',-.47,-.33,-.82]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+ CH4:{n:'جزيء الميثان CH₄',a:[['C',0,0,0],['H',.63,.63,.63],['H',.63,-.63,-.63],['H',-.63,.63,-.63],['H',-.63,-.63,.63]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+ C2H6:(()=>{const a=[['C',-.77,0,0],['C',.77,0,0]],b=[[0,1,1]];for(let k=0;k<3;k++){let t=k*2.094;a.push(['H',-1.13,1.03*Math.cos(t),1.03*Math.sin(t)]);b.push([0,a.length-1,1]);t+=1.047;a.push(['H',1.13,1.03*Math.cos(t),1.03*Math.sin(t)]);b.push([1,a.length-1,1])}return{n:'جزيء الإيثان C₂H₆',a,b}})(),
+ CO2:{n:'جزيء ثاني أكسيد الكربون CO₂',a:[['O',-1.16,0,0],['C',0,0,0],['O',1.16,0,0]],b:[[0,1,2],[1,2,2]]},
+ C2H4:{n:'جزيء الإيثين C₂H₄',a:[['C',-.67,0,0],['C',.67,0,0],['H',-1.24,.92,0],['H',-1.24,-.92,0],['H',1.24,.92,0],['H',1.24,-.92,0]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+ N2:{n:'جزيء النتروجين N₂',a:[['N',-.55,0,0],['N',.55,0,0]],b:[[0,1,3]]}};
+function covalent(el){
+ el.innerHTML=`<p>اختر جزيئاً ثم اضغط «كوّن الرابطة» لترى الذرتين تقتربان فتتداخل أفلاكهما وتتشارك أزواج الإلكترونات (نقطتان لكل زوج)، أو اختر الرابطة الفلزية لترى بحر الإلكترونات. اسحب المجسم لتدويره.</p><select id="mo">${Object.keys(MOL).map(k=>`<option value="${k}">${MOL[k].n}</option>`).join('')}<option value="M">الرابطة الفلزية (بحر الإلكترونات)</option></select> <button class="btn" id="rn">▶ كوّن الرابطة</button><div id="sg"></div><div class="out" id="oo"></div><p class="note">الأشكال الفراغية للجزيئات مأخوذة من المعروف علمياً وليست من نص الكتاب. الخطوط المزدوجة والثلاثية تمثل الروابط الثنائية والثلاثية، والإلكترونات المشتركة تدور حول محور الرابطة تمثيلاً توضيحياً.</p>`;
+ const S=stage($('#sg'),320);if(!S)return;S.cam.position.z=10;const V=THREE.Vector3,ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ let free=[],T=9,at=[],bm=[],ov=[],pr=[],P=[],C=new V(),info='',m=null,shown=true,last=performance.now();
+ function bond(p,q,o,bi){const d=new V().subVectors(q,p),len=d.length(),dir=d.clone().normalize(),ref=Math.abs(dir.z)<.9?new V(0,0,1):new V(0,1,0),off=new V().crossVectors(dir,ref).normalize();
+  (o==1?[0]:o==2?[-.13,.13]:[-.2,0,.2]).forEach(f=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,len,10),new THREE.MeshPhongMaterial({color:0xbfcbd8,transparent:true}));c.position.copy(p).add(q).multiplyScalar(.5).add(off.clone().multiplyScalar(f));c.quaternion.setFromUnitVectors(new V(0,1,0),dir);S.g.add(c);bm[bi].push(c)})}
+ function show(){const v=$('#mo').value;while(S.g.children.length)S.g.remove(S.g.children[0]);free=[];at=[];bm=[];ov=[];pr=[];m=null;shown=true;S.g.rotation.set(.3,0,0);
+  if(v=='M'){for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)S.g.add(sp(.4,0xe8553d,(i-1)*1.7,(j-1)*1.7,(k-1)*1.7));
+   for(let i=0;i<50;i++){const e=sp(.09,0xffe27a,(Math.random()-.5)*6.4,(Math.random()-.5)*6.4,(Math.random()-.5)*6.4);e.v=new V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(.06);S.g.add(e);free.push(e)}
+   $('#oo').textContent='تنشأ الرابطة الفلزية بالتجاذب بين الأيونات الموجبة للفلز والإلكترونات الحرة المتحركة (بحر الإلكترونات) التي تحيط بها من جميع النواحي.';return}
+  m=MOL[v];P=m.a.map(a=>new V(a[1]*2.2,a[2]*2.2,a[3]*2.2));C.set(0,0,0);P.forEach(p=>C.add(p));C.multiplyScalar(1/P.length);
+  at=m.a.map((a,i)=>{const s=sp(AT[a[0]][1]*1.2,AT[a[0]][0],P[i].x,P[i].y,P[i].z);S.g.add(s);return s});
+  bm=m.b.map(()=>[]);m.b.forEach((b,i)=>bond(P[b[0]],P[b[1]],b[2],i));
+  m.b.forEach((b,i)=>{const g=glow('rgba(255,240,170,.8)',1);S.g.add(g);ov.push(g);for(let k=0;k<b[2];k++){const e1=sp(.09,0xfff59d),e2=sp(.09,0xfff59d);S.g.add(e1,e2);pr.push({e:[e1,e2],bi:i,k,o:b[2]})}});
+  const c=[0,0,0,0];m.b.forEach(b=>c[b[2]]++);const pairs=m.b.reduce((s,b)=>s+b[2],0),pi=m.b.reduce((s,b)=>s+b[2]-1,0);
+  info=`<b>${m.n}</b><br>روابط أحادية: ${c[1]} ، ثنائية: ${c[2]} ، ثلاثية: ${c[3]}<br>عدد أزواج الإلكترونات المشتركة = ${pairs}<br>روابط سيجما (σ) = ${m.b.length} ، روابط باي (π) = ${pi}`;$('#oo').innerHTML=info;T=9}
+ $('#mo').onchange=show;$('#rn').onclick=()=>{if(!m)return;T=0;shown=false;$('#oo').textContent='تقترب الذرتان وتتداخل أفلاكها فتتشارك أزواج الإلكترونات…'};show();
+ S.run(()=>{const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;S.g.rotation.y+=.005;free.forEach(e=>{e.position.add(e.v);['x','y','z'].forEach(k=>{if(Math.abs(e.position[k])>3.3)e.v[k]*=-1})});
+  if(!m)return;T+=dt;const s=1+1.3*(1-ez(Math.min(1,T/2.2))),al=Math.max(0,Math.min(1,(2.3-s)/1.3));
+  at.forEach((q,i)=>q.position.copy(P[i]).sub(C).multiplyScalar(s).add(C));
+  m.b.forEach((b,i)=>{const mid=at[b[0]].position.clone().add(at[b[1]].position).multiplyScalar(.5);ov[i].position.copy(mid);ov[i].scale.setScalar(.01+al*(1.2+.3*Math.sin(T*6)));bm[i].forEach(c=>c.material.opacity=Math.max(0,Math.min(1,(T-2)/.8)))});
+  pr.forEach(q=>{const b=m.b[q.bi],p0=at[b[0]].position,p1=at[b[1]].position,mid=p0.clone().add(p1).multiplyScalar(.5),dir=p1.clone().sub(p0),d=dir.length()/2.6;dir.normalize();
+   const ref=Math.abs(dir.z)<.9?new V(0,0,1):new V(0,1,0),perp=new V().crossVectors(dir,ref).normalize().applyAxisAngle(dir,q.k*Math.PI/q.o);
+   q.e.forEach((e,j)=>{const f=T*5+j*Math.PI+q.k;e.position.copy(mid).add(dir.clone().multiplyScalar(d*Math.cos(f))).add(perp.clone().multiplyScalar(.36*Math.sin(f)));e.visible=al>.12})});
+  if(!shown&&T>3){shown=true;$('#oo').innerHTML=info+'<br><b>تشاركت الذرتان أزواجاً من الإلكترونات فتكوّنت الرابطة التساهمية.</b>'}})}
+
+/* ---- المحاكاة: طاقة التأين والسالبية الكهربائية (مخطط ثلاثي الأبعاد) ---- */
+const IE=[1312,2372,520,900,801,1086,1402,1314,1681,2081,496,738,578,787,1012,1000,1251,1521,419,590],EN=[2.1,null,1.0,1.5,2.0,2.5,3.1,3.5,4.1,null,1.0,1.3,1.5,1.6,2.1,2.5,2.9,null,.9,1.1],PC=[0xb0bec5,0x3fd0c6,0xe07a1f,0xe8553d];
+function trend(el){
+ el.innerHTML=`<p>اختر الخاصية ثم عنصراً لتمييزه على المخطط ثلاثي الأبعاد (العناصر من 1 إلى 20)، واسحب المخطط لتدويره.</p><select id="pm"><option value="ie">طاقة التأين الأولى</option><option value="en">السالبية الكهربائية</option></select> <select id="pe">${EL.map((e,i)=>`<option value="${i}">${i+1} – ${e.split(' ')[1]}</option>`).join('')}</select><div id="sg"></div><div class="out" id="po"></div><p class="note">ألوان الأعمدة: رمادي = الدورة 1، تركوازي = الدورة 2، برتقالي = الدورة 3، أحمر = الدورة 4، أصفر = العنصر المختار. قيم السالبية من الشكل (9) في الكتاب، وقيم طاقة التأين تقريبية بوحدة kJ/mol وتوافق شكل الاتجاه في الشكل (8).</p>`;
+ $('#pe').value=7;const S=stage($('#sg'),300);if(!S)return;S.cam.position.z=13;
+ function show(){const m=$('#pm').value,sel=+$('#pe').value,D=m=='ie'?IE:EN,mx=Math.max(...D.filter(x=>x));while(S.g.children.length)S.g.remove(S.g.children[0]);S.g.rotation.x=.25;
+  D.forEach((v,i)=>{const h=v?v/mx*4:.06,per=i<2?0:i<10?1:i<18?2:3,b=new THREE.Mesh(new THREE.BoxGeometry(.45,h,.45),new THREE.MeshPhongMaterial({color:i==sel?0xffe27a:PC[per]}));b.position.set((i-9.5)*.6,-2+h/2,0);S.g.add(b)});
+  const [sy,nm]=EL[sel].split(' '),v=D[sel];
+  $('#po').innerHTML=m=='ie'?`<b>${sy} – ${nm}</b>: طاقة التأين الأولى ≈ ${v} kJ/mol<br>تزداد بوجه عام في الدورة الواحدة بزيادة شحنة النواة الفعالة، وتقل في المجموعة الواحدة نحو الأسفل بسبب زيادة المستويات والنصف القطري. أعلى قيمة للغازات النبيلة، وتنخفض عند بداية دورة جديدة.`:`<b>${sy} – ${nm}</b>: ${v?'السالبية الكهربائية = '+v:'غاز نبيل: لا توجد قيمة له في الشكل (9)'}<br>تزداد في الدورة من اليسار إلى اليمين، وفي المجموعة من الأسفل إلى الأعلى؛ ويُعد الفلور الأكثر سالبية كهربائية.`}
+ $('#pm').onchange=show;$('#pe').onchange=show;show();S.run(()=>{S.g.rotation.y+=.004})}
+
+/* ---- الألعاب والتحديات ---- */
+const G={};
+function gs(ok,key){if(ok){pts+=10;G[key]=(G[key]||0)+1;if(G[key]==5)badges[key]=1}else G[key]=0;save();status();nav();return ok&&G[key]==5}
+const rn=n=>Math.floor(Math.random()*n);
+const IONS=[[11,10],[12,10],[13,10],[19,18],[20,18],[9,10],[8,10],[17,18],[16,18]];
+function lv(e){let r=e;const c=[0,0,0,0];[[1,2],[2,2],[2,6],[3,2],[3,6],[4,2]].forEach(([n,cap])=>{const x=Math.min(r,cap);r-=x;c[n-1]+=x});return c}
+
+/* لعبة 1: ابنِ الذرة */
+function gAtom(el){
+ el.innerHTML=`<p>عدّل عدد البروتونات والإلكترونات لتبني الذرة أو الأيون المطلوب، ثم اضغط «تحقق». (عدد البروتونات = العدد الذري، والشحنة الصافية = البروتونات − الإلكترونات)</p><div class="out" id="gt"></div>
+ <button class="btn" id="pp">+ بروتون</button> <button class="btn" id="pq">− بروتون</button> <button class="btn" id="ep">+ إلكترون</button> <button class="btn" id="eq">− إلكترون</button> <button class="btn" id="ck" style="background:var(--ok)">تحقق</button>
+ <div id="sg"></div><div class="out" id="o"></div><div class="out" id="gm">ابدأ البناء.</div>`;
+ const S=stage($('#sg'),320);if(!S)return;S.cam.position.z=10;S.g.rotation.x=.6;
+ let p=1,e=1,tp=0,te=0,tr=0,els=[];
+ function draw(){while(S.g.children.length)S.g.remove(S.g.children[0]);els=[];S.g.add(sp(.25+p*.02,0xe8553d));
+  lv(e).forEach((n,k)=>{const R=1.2+.8*(k+1),t=new THREE.Mesh(new THREE.TorusGeometry(R,.015,8,80),new THREE.MeshBasicMaterial({color:0x2b4560}));t.rotation.x=Math.PI/2;S.g.add(t);
+   for(let i=0;i<n;i++){const m=sp(.13,0x6ab7ff);S.g.add(m);els.push({m,R,a:6.283*i/n,s:.025/(k+1)})}});
+  const q=p-e;$('#o').innerHTML=`بروتونات = <b>${p}</b> ، إلكترونات = <b>${e}</b> ، الشحنة الصافية = <b>${q>0?'+'+q:q}</b>`}
+ function newQ(){tr=0;let lb;if(Math.random()<.5){tp=te=3+rn(16);const[s,n]=EL[tp-1].split(' ');lb=`ذرة ${n} (${s}) المتعادلة`}
+  else{[tp,te]=IONS[rn(IONS.length)];const[s,n]=EL[tp-1].split(' '),q=tp-te,a=Math.abs(q);lb=`أيون ${n} ${s}<sup>${a>1?a:''}${q>0?'+':'−'}</sup>`}
+  p=Math.min(20,Math.max(1,tp+rn(7)-3));e=Math.min(20,Math.max(0,te+rn(7)-3));if(p==tp&&e==te)e=Math.min(20,e+1);
+  $('#gt').innerHTML='المطلوب: <b>'+lb+'</b>';$('#gm').textContent='ابدأ البناء.';draw()}
+ $('#pp').onclick=()=>{if(p<20)p++;draw()};$('#pq').onclick=()=>{if(p>1)p--;draw()};$('#ep').onclick=()=>{if(e<20)e++;draw()};$('#eq').onclick=()=>{if(e>0)e--;draw()};
+ $('#ck').onclick=()=>{if(p==tp&&e==te){const b=gs(true,'gA');$('#gm').textContent='أحسنت! +10 نقاط'+(b?' – حصلت على شارة «البنّاء» ★':'');setTimeout(()=>{if($('#gt'))newQ()},1500)}
+  else{tr++;gs(false,'gA');$('#gm').textContent=p!=tp?(tr>1?'عدد البروتونات المطلوب = '+tp+'.':'تلميح: عدد البروتونات يساوي العدد الذري للعنصر.'):'تلميح: الذرة المتعادلة عدد إلكتروناتها = عدد بروتوناتها، والأيون الموجب فقد إلكترونات والسالب اكتسبها.'}};
+ newQ();S.run(()=>{els.forEach(o=>{o.a+=o.s;o.m.position.set(o.R*Math.cos(o.a),0,o.R*Math.sin(o.a))})})}
+
+/* لعبة 2: كوّن الجزيء */
+function gMol(el){
+ const keys=['H2','HCl','H2O','NH3','CH4','CO2','N2','C2H4','C2H6'],AS=['H','C','N','O','Cl'];
+ el.innerHTML=`<p>أضف الذرات اللازمة لبناء الجزيء المطلوب. تذكّر عدد الروابط التي تكوّنها كل ذرة: H = 1 ، O = 2 ، N = 3 ، C = 4 ، Cl = 1.</p><div class="out" id="gt"></div>
+ ${AS.map(a=>`<button class="btn" data-a="${a}">+ ${a}</button>`).join(' ')} <button class="btn" id="cl" style="background:var(--mu)">مسح</button> <button class="btn" id="ck" style="background:var(--ok)">تحقق</button>
+ <div id="sg"></div><div class="out" id="o"></div>`;
+ const S=stage($('#sg'),320);if(!S)return;S.cam.position.z=10;const V=THREE.Vector3;
+ let key='',need={},c={},tr=0,solved=0;
+ function bond(p,q,o){const d=new V().subVectors(q,p),len=d.length(),dir=d.clone().normalize(),ref=Math.abs(dir.z)<.9?new V(0,0,1):new V(0,1,0),off=new V().crossVectors(dir,ref).normalize();
+  (o==1?[0]:o==2?[-.13,.13]:[-.2,0,.2]).forEach(f=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,len,10),new THREE.MeshPhongMaterial({color:0xbfcbd8}));m.position.copy(p).add(q).multiplyScalar(.5).add(off.clone().multiplyScalar(f));m.quaternion.setFromUnitVectors(new V(0,1,0),dir);S.g.add(m)})}
+ const clr=()=>{while(S.g.children.length)S.g.remove(S.g.children[0])};
+ function bin(){clr();S.g.rotation.set(.2,0,0);let i=0;AS.forEach(a=>{for(let k=0;k<c[a];k++,i++)S.g.add(sp(AT[a][1]*1.2,AT[a][0],((i%6)-2.5)*1.3,-Math.floor(i/6)*1.3+.6,0))});
+  $('#o').textContent='الذرات الحالية: '+(AS.filter(a=>c[a]).map(a=>a+' × '+c[a]).join(' ، ')||'لا شيء')}
+ function mol(){clr();const m=MOL[key],P=m.a.map(a=>new V(a[1]*2.2,a[2]*2.2,a[3]*2.2));m.a.forEach((a,i)=>S.g.add(sp(AT[a[0]][1]*1.2,AT[a[0]][0],P[i].x,P[i].y,P[i].z)));m.b.forEach(b=>bond(P[b[0]],P[b[1]],b[2]))}
+ function newQ(){let k;do{k=keys[rn(keys.length)]}while(k==key);key=k;need={};AS.forEach(a=>need[a]=0);MOL[key].a.forEach(a=>need[a[0]]++);c={};AS.forEach(a=>c[a]=0);tr=0;
+  $('#gt').innerHTML='المطلوب: <b>ابنِ '+MOL[key].n.replace(/\s\S+$/,'')+'</b>';bin()}
+ el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(Object.values(c).reduce((x,y)=>x+y,0)<12){c[b.dataset.a]++;bin()}});
+ $('#cl').onclick=()=>{AS.forEach(a=>c[a]=0);bin()};
+ $('#ck').onclick=()=>{if(AS.every(a=>c[a]==need[a])){const b=gs(true,'gM');mol();$('#o').innerHTML='<b>'+MOL[key].n+'</b> – أحسنت! +10 نقاط'+(b?' – حصلت على شارة «الكيميائي البنّاء» ★':'');setTimeout(()=>{if($('#gt'))newQ()},3500)}
+  else{tr++;gs(false,'gM');const tot=Object.values(need).reduce((x,y)=>x+y,0);$('#o').textContent=tr==1?'تلميح: كل ذرة تحتاج عدداً من الروابط يساوي تكافؤها، ويجب أن تتوازن الروابط بين الذرات.':tr==2?'عدد الذرات الكلي في الجزيء = '+tot+'.':'المطلوب: '+AS.filter(a=>need[a]).map(a=>a+' × '+need[a]).join(' ، ')}};
+ newQ();S.run(()=>{S.g.rotation.y+=.005})}
+
+/* لعبة 3: اكتشف العنصر */
+function gElem(el){
+ const VAL=[1,2,1,2,3,4,5,6,7,8,1,2,3,4,5,6,7,8,1,2];
+ el.innerHTML=`<p>عُدّ النقاط (إلكترونات التكافؤ في تركيب لويس) واستعن بالدورة لتكتشف العنصر المخفي.</p><div class="out" id="gt"></div><div id="sg"></div><div id="ob"></div><div class="out" id="o"></div>`;
+ const S=stage($('#sg'),280);if(!S)return;S.cam.position.z=7;let z=0,tr=0;
+ const sd=[[0,1],[1,0],[0,-1],[-1,0]];
+ function newQ(){tr=0;let n;do{n=3+rn(18)}while(n==z);z=n;const v=VAL[z-1],per=z<=10?2:z<=18?3:4;
+  while(S.g.children.length)S.g.remove(S.g.children[0]);S.g.add(sp(.7,0x2b4560));const cnt=[0,0,0,0],used=[0,0,0,0];
+  for(let i=0;i<v;i++)cnt[i%4]++;
+  for(let i=0;i<v;i++){const s=i%4,[dx,dy]=sd[s],k=used[s]++,o=cnt[s]==2?(k?.22:-.22):0;S.g.add(sp(.14,0xffe27a,dx*1.3-dy*o,dy*1.3+dx*o,0))}
+  $('#gt').innerHTML='العنصر المخفي في الدورة <b>'+per+'</b> – ما هو؟';$('#o').textContent='';
+  const opts=[z];while(opts.length<4){const x=3+rn(18);if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);
+  $('#ob').innerHTML=opts.map(x=>`<button class="btn" data-z="${x}">${EL[x-1].split(' ')[1]}</button>`).join(' ');
+  $('#ob').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.z==z){const bd=gs(true,'gE');$('#o').textContent='صحيح! '+EL[z-1]+' – عدد إلكترونات التكافؤ = '+v+'. +10 نقاط'+(bd?' – شارة «المستكشف» ★':'');setTimeout(()=>{if($('#gt'))newQ()},1600)}
+   else{tr++;gs(false,'gE');$('#o').textContent=tr>1?'عدد إلكترونات التكافؤ = '+v+' والمجموعة المناسبة لها في الدورة '+per+'.':'تلميح: عدد النقاط يساوي رقم المجموعة (للمجموعات 1 و2) أو رقمها ناقص 10 (للمجموعات 13–18).'}})}
+ newQ();S.run(()=>{S.g.rotation.y=Math.sin(Date.now()/1500)*.5})}
+
+/* ---- المساعد، اختبار المعلم، لوحة المعلم ---- */
+const GLOS=[['الفلك','الفلك: منطقة حول النواة يرجَّح وجود الإلكترون فيها، وتشبه السحابة الإلكترونية. الفلك s كروي، وأفلاك p الثلاثة على شكل فصين (∞) متعامدة.'],
+['طاقة التأين','طاقة التأين: الطاقة اللازمة لانتزاع أقل الإلكترونات ارتباطاً بالنواة من ذرة غازية متعادلة. تزداد بوجه عام في الدورة من اليسار إلى اليمين وتقل في المجموعة نحو الأسفل.'],
+['السالبية','السالبية الكهربائية: ميل الذرة لجذب إلكترونات الرابطة نحوها. تزداد في الدورة نحو اليمين وفي المجموعة نحو الأعلى، والفلور الأعلى.'],
+['لويس','تركيب لويس: تمثيل نقطي لإلكترونات التكافؤ بنقطة لكل إلكترون حول رمز العنصر.'],
+['أيونية','الرابطة الأيونية: قوة تجاذب بين أيون موجب وأيون سالب ناتجين عن انتقال إلكترونات، وتنشأ غالباً بين ذرة فلز وذرة لافلز مثل NaCl.'],
+['تساهمية','الرابطة التساهمية: تنشأ من مشاركة زوج أو أكثر من الإلكترونات بين ذرتين، وقد تكون أحادية أو ثنائية أو ثلاثية.'],
+['فلزية','الرابطة الفلزية: تجاذب بين الأيونات الموجبة للفلز وبحر الإلكترونات الحرة المحيطة بها.'],
+['هوند','قاعدة هوند: تتوزع الإلكترونات منفردة على أفلاك المستوى الفرعي الواحد باتجاه غزل واحد قبل أن تتزاوج.'],
+['أوفباو','مبدأ أوفباو: تُملأ المستويات الفرعية بالإلكترونات من الأقل طاقة إلى الأعلى (مثلاً 4s قبل 3d).'],
+['سيجما','رابطة سيجما σ: تداخل رأسي بين فلكين. رابطة باي π: تداخل جانبي بين فلكي p. الرابطة الثنائية = σ + π، والثلاثية = σ + 2π.'],
+['بور','نظرية بور: للإلكترون في ذرة الهيدروجين مستويات طاقة محددة، وعند انتقاله من مستوى أعلى إلى أقل ينبعث فوتون طاقته تساوي فرق الطاقة بين المستويين.'],
+['صيغة','لكتابة الصيغة: اكتب رمزي الأيونين وشحنتيهما، بدّل الشحنتين بين الرمزين كأرقام صغيرة، ثم اقسم على القاسم المشترك إن وُجد (مثل Ca₂(SO₄)₂ ← CaSO₄).']];
+function glos(t){const f=GLOS.find(g=>t.includes(g[0]));return f?f[1]+'\n(هذا شرح من قاموس الكتاب لأن المساعد المتصل غير متاح الآن.)':'لم أجد الكلمة في قاموس الكتاب. جرّب كلمات مثل: '+GLOS.map(g=>g[0]).join('، ')}
+const SYS='أنت «مساعد الكيمياء» لطلبة الصف العاشر في الأردن. التزم بمحتوى كتاب الكيمياء للصف العاشر (الفصل الأول) فقط: الوحدة 1 بنية الذرة (نظرية بور، النموذج الميكانيكي الموجي)، الوحدة 2 التوزيع الإلكتروني والدورية (حجم الذرة والأيون، طاقة التأين، السالبية الكهربائية)، الوحدة 3 المركبات والروابط (تركيب لويس، الأيونية، التساهمية، الفلزية، الصيغ الكيميائية، خصائص المركبات). أجب بالعربية المبسطة وبإيجاز (خمسة أسطر على الأكثر) واستعمل مصطلحات الكتاب. إن كان السؤال تمريناً أو مسألة فلا تعطِ الحل كاملاً من أول رد: قدّم تلميحاً واحداً ثم اسأل الطالب عن الخطوة التالية، وأعطِ الحل إن طلبه صراحةً. إن لاحظت فهماً خاطئاً شائعاً فصحّحه بلطف. إن كان السؤال خارج المنهج فاعتذر باختصار ووجّه الطالب إلى درس مناسب. لا تخترع معلومات غير مؤكدة.';
+function assistant(el){
+ el.innerHTML=`<p>اسألني عن أي مفهوم في الكتاب. أبدأ بتلميح، وإن أردتَ الحل كاملاً فاطلبه.</p><div id="am" style="max-height:340px;overflow:auto"></div><div id="ac" style="margin:6px 0"></div>
+ <textarea id="ai" rows="2" style="width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:6px" placeholder="اكتب سؤالك هنا…"></textarea><button class="btn" id="as">أرسل</button>`;
+ const hist=[],M=$('#am');
+ function add(who,t){const d=document.createElement('div');d.className='q';const b=document.createElement('b');b.textContent=who+': ';const s=document.createElement('span');s.style.whiteSpace='pre-wrap';s.textContent=t;d.append(b,s);M.appendChild(d);M.scrollTop=M.scrollHeight;return s}
+ async function send(q){const t=(q||$('#ai').value).trim();if(!t)return;$('#ai').value='';add('أنا',t);hist.push(['الطالب',t]);const b=add('المساعد','…');
+  try{const sm=window.claude&&claude.use?await claude.use('sample'):null;if(!sm)throw 0;
+   const pr=SYS+'\nالدرس الذي يتصفحه الطالب الآن: '+(U[lastL]?U[lastL].t:'')+'\nالمحادثة السابقة:\n'+hist.slice(-7,-1).map(x=>x[0]+': '+x[1]).join('\n')+'\nسؤال الطالب: '+t;
+   const r=await sm(pr,{modelTier:'quick',cache:false,onText:({text})=>{b.textContent=text}});b.textContent=r.text;hist.push(['المساعد',r.text])}
+  catch(e){b.textContent=glos(t)}}
+ $('#as').onclick=()=>send();
+ ['اشرح لي نظرية بور بكلمات بسيطة','لماذا يكون الأيون الموجب أصغر من ذرته؟','كيف أكتب صيغة المركب الأيوني؟','ما الفرق بين رابطة σ ورابطة π؟'].forEach(q=>{const b=document.createElement('button');b.className='btn';b.style.cssText='background:var(--mu);margin:2px;font-size:.8rem';b.textContent=q;b.onclick=()=>send(q);$('#ac').appendChild(b)})}
+
+function stest(el){
+ el.innerHTML='<div class="out" id="tq">جارٍ تحميل اختبار المعلم…</div>';
+ if(!DB){$('#tq').textContent='لا يتوفر اتصال بخزانة المعلم (يلزم فتح الصفحة داخل claude.ai بحساب مسجّل).';return}
+ DB.doc('tests/current').get().then(s=>{if(!$('#tq'))return;const d=s.exists?s.data():null;
+  if(!d||!d.items||!d.items.length){$('#tq').textContent='لم ينشر المعلم اختباراً بعد.';return}
+  $('#tq').textContent='اختبار من المعلم – '+d.items.length+' سؤالاً. أجب عن الأسئلة أدناه.';
+  quiz({key:'test',q:d.items.map(x=>[String(x.q),(x.o||[]).map(String),+x.a,String(x.w)])},'T')}).catch(()=>{if($('#tq'))$('#tq').textContent='تعذّر تحميل الاختبار.'})}
+
+function tbl(head,rows){const t=document.createElement('table');t.className='tb';const mk=(c,tag)=>{const r=document.createElement('tr');c.forEach(x=>{const d=document.createElement(tag);d.textContent=x;r.appendChild(d)});return r};t.appendChild(mk(head,'th'));rows.forEach(r=>t.appendChild(mk(r,'td')));return t}
+function teacher(el){
+ if(!IS_T){el.innerHTML='<p>لوحة المعلم متاحة لمن يملك صلاحية «محرر» على هذه الصفحة. إن كنتَ المعلم فافتح الصفحة داخل claude.ai بحسابك.</p>';return}
+ if(!DB){el.innerHTML='<p>تحتاج اللوحة إلى خزانة البيانات، وهي غير متاحة في هذا العرض.</p>';return}
+ const self=U.findIndex(l=>l.sim===teacher);
+ el.innerHTML=`<style>.tb{width:100%;border-collapse:collapse;font-size:.82rem}.tb td,.tb th{border:1px solid var(--bd);padding:4px 6px;text-align:center}</style>
+ <h2>تشغيل المحاكاة أمام الطلبة</h2><select id="tl">${U.map((l,i)=>l.sim&&i!=self?`<option value="${i}">${l.t}</option>`:'').join('')}</select> <button class="btn" id="tg">افتح الدرس</button>
+ <h2>نتائج الطلبة</h2><div id="tr" class="out">جارٍ التحميل…</div><h2>نقاط القوة والضعف</h2><div id="tw" class="out"></div>
+ <h2>إنشاء اختبار ونشره</h2><div id="tk">${U.map((l,i)=>l.q&&l.q.length?`<label style="display:block"><input type="checkbox" value="${i}" checked> ${l.t}</label>`:'').join('')}</div>
+ <label>عدد الأسئلة</label><select id="tn"><option>5</option><option>10</option><option>15</option></select> <button class="btn" id="tp">نشر الاختبار للطلبة</button><div class="out" id="tm"></div>`;
+ $('#tg').onclick=()=>go(+$('#tl').value);
+ $('#tp').onclick=async()=>{let pool=[];$('#tk').querySelectorAll('input:checked').forEach(c=>U[+c.value].q.forEach(q=>pool.push(q)));
+  pool.sort(()=>Math.random()-.5);const items=pool.slice(0,+$('#tn').value).map(([q,o,a,w])=>({q,o,a,w}));
+  if(!items.length){$('#tm').textContent='اختر درساً واحداً على الأقل.';return}
+  try{await DB.doc('tests/current').set({items,ts:Date.now()});$('#tm').textContent='نُشر الاختبار ('+items.length+' سؤالاً) ويظهر للطلبة في «اختبار المعلم».'}catch(e){$('#tm').textContent='تعذّر النشر (تحقق من صلاحياتك).'}};
+ async function paint(snap){const rows=snap.docs.map(d=>({id:d.id,...d.data()}));let nm={};try{if(USR&&USR.profiles)nm=await USR.profiles(rows.map(r=>r.id))||{}}catch(e){}
+  const R=$('#tr'),W=$('#tw');if(!R)return;R.textContent='';W.textContent='';
+  if(!rows.length){R.textContent='لا توجد بيانات طلبة بعد.';return}
+  R.appendChild(tbl(['الطالب','النقاط','المستوى','الشارات','دروس أُنجزت','اختبار المعلم'],rows.map((r,k)=>[(nm[r.id]&&nm[r.id].name)||'طالب '+(k+1),r.pts||0,Math.floor((r.pts||0)/30)+1,(r.badges||[]).length,Object.keys(r.res||{}).filter(x=>x!='test').length,r.res&&r.res.test?r.res.test.ok+'/'+r.res.test.n:'—'])));
+  const ag={};rows.forEach(r=>Object.entries(r.res||{}).forEach(([k,v])=>{if(k=='test'||!v||!v.n)return;ag[k]=ag[k]||{ok:0,n:0};ag[k].ok+=v.ok;ag[k].n+=v.n}));
+  const list=Object.entries(ag).map(([k,v])=>({t:(U.find(l=>l.id==k)||{t:k}).t,p:Math.round(v.ok/v.n*100)})).sort((a,b)=>a.p-b.p);
+  if(!list.length){W.textContent='لم يُنجز أحد اختباراً بعد.';return}
+  const line=(t,a)=>{const d=document.createElement('div');d.textContent=t+': '+a.map(x=>x.t+' ('+x.p+'٪)').join(' ، ');W.appendChild(d)};
+  line('أضعف الدروس (تحتاج مراجعة)',list.slice(0,3));line('أقوى الدروس',list.slice(-3).reverse());
+  list.forEach(x=>{const b=document.createElement('div');b.className='bar';b.style.width=Math.max(10,x.p)+'%';b.textContent=x.t+' – '+x.p+'٪';W.appendChild(b)})}
+ tUn=DB.collection('students').onSnapshot(paint,()=>{if($('#tr'))$('#tr').textContent='تعذّر تحميل البيانات.'})}
+
+/* ---- الصفحة الرئيسية ---- */
+function home(){if(vrOff)vrOff();if(tUn){tUn();tUn=null}cancelAnimationFrame(raf);cur=-1;nav();
+ const gr=[];U.forEach((l,i)=>{if(l.u)gr.push({n:l.u,it:[]});gr[gr.length-1].it.push(i)});
+ const IC=['⚛️','🧬','🔗','🎮','🤖'],CL=['#2ee6d6','#8b7bff','#ff9f43','#ff6b9d','#3b8bff'],dn=i=>!!(badges[U[i].id]||res[U[i].id]||(U[i].k&&badges[U[i].k]));
+ $('#m').innerHTML=`<div class="hero card"><div><h2 class="big">اكتشف الكيمياء بيديك</h2><p>ذرّات ومجسمات ثلاثية الأبعاد، تجارب افتراضية آمنة، ألعاب وتحديات، ووضع نظارة VR.</p><div class="chips"><span>⭐ ${pts} نقطة</span><span>🏅 المستوى ${Math.floor(pts/30)+1}</span><span>🎖️ ${Object.keys(badges).length} شارة</span></div><button class="btn" id="hs">ابدأ أول درس ◀</button></div><div id="sg"></div></div>
+ <div class="ucards">${gr.map((g,k)=>`<button class="ucard" data-i="${g.it[0]}" style="--c:${CL[k%5]};animation-delay:${k*.08}s"><span class="ic">${IC[k%5]}</span><b>${g.n}</b><small>${g.it.length} ${k<3?'دروس':'أنشطة'}</small><div class="pg"><i style="width:${Math.round(g.it.filter(dn).length/g.it.length*100)}%"></i></div></button>`).join('')}</div>`;
+ $('#hs').onclick=()=>go(0);document.querySelectorAll('.ucard').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ const S=stage($('#sg'),250);if(!S)return;S.vb.remove();S.cam.position.z=8;S.g.add(sp(.55,0xff6b4a));const E=[];
+ [[0,0,1.6,.03],[1.05,0,2.3,.022],[-1.05,.5,3,.017]].forEach(([rx,ry,R,s],k)=>{const g=new THREE.Group();g.rotation.set(rx,ry,0);const t=new THREE.Mesh(new THREE.TorusGeometry(R,.018,8,100),new THREE.MeshBasicMaterial({color:0x2e6a8f}));t.rotation.x=Math.PI/2;g.add(t);
+  for(let i=0;i<k+2;i++){const e=sp(.14,[0x2ee6d6,0xffd34e,0xff6b9d][k]);g.add(e);E.push({e,R,a:i*6.283/(k+2),s})}S.g.add(g)});
+ S.run(()=>{S.g.rotation.y+=.004;E.forEach(o=>{o.a+=o.s;o.e.position.set(o.R*Math.cos(o.a),0,o.R*Math.sin(o.a))})})}
+
+/* ---- المحاكاة: الجدول الدوري وتصنيف العناصر ---- */
+const EL2='Sc سكانديوم,Ti تيتانيوم,V فاناديوم,Cr كروم,Mn منغنيز,Fe حديد,Co كوبالت,Ni نيكل,Cu نحاس,Zn خارصين,Ga غاليوم,Ge جرمانيوم,As زرنيخ,Se سيلينيوم,Br بروم,Kr كريبتون'.split(',');
+const ELN=z=>z<=20?EL[z-1]:EL2[z-21];
+const PG=z=>z==1?[1,1]:z==2?[1,18]:z<=4?[2,z-2]:z<=10?[2,z+8]:z<=12?[3,z-10]:z<=18?[3,z]:[4,z-18];
+function ptable(el){
+ el.innerHTML=`<p>الجدول الدوري من 7 دورات و18 مجموعة. الأعمدة الفيروزية هي العناصر الممثلة (المجموعات 1 و2 و13–18)، والبرتقالية هي العناصر الانتقالية (المجموعات 3–12). اختر عنصراً (من 1 إلى 36) لتراه يرتفع في الجدول، واسحب لتدويره.</p><select id="pe">${Array.from({length:36},(_,i)=>`<option value="${i+1}">${i+1} – ${ELN(i+1).split(' ')[1]} (${ELN(i+1).split(' ')[0]})</option>`).join('')}</select><div id="sg"></div><div class="out" id="o"></div>`;
+ $('#pe').value=7;const S=stage($('#sg'),320);if(!S)return;S.cam.position.z=14;const T=[];
+ for(let z=1;z<=36;z++){const[p,g]=PG(z),rp=g<=2||g>=13,m=new THREE.Mesh(new THREE.BoxGeometry(.95,.95,.18),new THREE.MeshPhongMaterial({color:rp?0x2ee6d6:0xff9f43}));m.position.set((g-9.5)*1.05,(2.5-p)*1.05,0);S.g.add(m);T.push(m);
+  const lb=label3d(ELN(z).split(' ')[0]);lb.scale.set(.85,.85,1);lb.position.set(m.position.x,m.position.y,.2);S.g.add(lb)}
+ function show(){const z=+$('#pe').value,[p,g]=PG(z),rp=g<=2||g>=13,[sy,nm]=ELN(z).split(' ');
+  T.forEach((m,i)=>{m.position.z=i+1==z?.45:0;m.material.emissive.set(i+1==z?0x666666:0)});
+  let cf='';if(z<=20){let r=z;[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2]].forEach(([n,c])=>{const e=Math.min(r,c);r-=e;if(e)cf+=n+'<sup>'+e+'</sup> '})}
+  $('#o').innerHTML=`<b>${sy} – ${nm}</b> (Z = ${z})<br>الدورة ${p} ، المجموعة ${g}<br>${rp?'من العناصر الممثلة':'من العناصر الانتقالية: يُضاف الإلكترون الأخير في توزيعها إلى المستوى الفرعي d'}${cf?'<br>التوزيع الإلكتروني: <b>'+cf+'</b>':''}`}
+ $('#pe').onchange=show;show();S.run(()=>{S.g.rotation.y=Math.sin(Date.now()/2200)*.3})}
+
+/* ---- وضع النظارة (VR): عرض مزدوج للعينين + حساسات الهاتف + التحديق للاختيار ---- */
+let vrOff=null;
+function cvText(txt,w,h,o){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=o.bg;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font=(o.b?'bold ':'')+o.sz+'px Tahoma,sans-serif';x.direction='rtl';
+ if(o.c){x.textAlign='center';x.fillText(txt,w/2,h/2+o.sz/3)}
+ else{x.textAlign='right';let line='';const L=[];txt.split(/\s+/).forEach(wd=>{const t=line?line+' '+wd:wd;if(x.measureText(t).width>w-30&&line){L.push(line);line=wd}else line=t});L.push(line);L.slice(0,Math.floor((h-8)/(o.sz*1.35))).forEach((l,i)=>x.fillText(l,w-16,o.sz+8+i*o.sz*1.35))}
+ return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true})}
+async function enterVR(S){
+ if(vrOff)return;
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&(await DeviceOrientationEvent.requestPermission())!=='granted'){alert('لم يُمنح إذن حساسات الحركة.');return}}catch(e){}
+ if(vrOff)return;vrOff=()=>{};
+ const V=THREE.Vector3,Q=THREE.Quaternion,D=THREE.MathUtils.degToRad,ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;background:#000;z-index:9999;touch-action:none';document.body.appendChild(ov);
+ const home=S.d.parentNode,orig=S.d.style.cssText,pr=S.r.getPixelRatio();ov.appendChild(S.d);S.d.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;max-width:none';
+ try{await ov.requestFullscreen()}catch(e){}
+ try{await screen.orientation.lock('landscape')}catch(e){}
+ try{navigator.wakeLock.request('screen')}catch(e){}
+ S.r.setPixelRatio(1);
+ const vc=new THREE.PerspectiveCamera(75,1,.1,100),st=new THREE.StereoCamera();st.eyeSep=.064;
+ const gp=S.g.position.clone();S.g.position.set(0,1.6,-9);
+ const UI=new THREE.Group(),TP=new THREE.Group(),ret=new THREE.Mesh(new THREE.RingGeometry(.04,.06,24),new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false}));ret.renderOrder=999;
+ UI.position.set(0,-3.2,-4.8);TP.position.set(0,-1.9,-6.5);S.s.add(UI,TP,ret);
+ let ang=[0,0,0],gyro=false,yaw=0,pitch=0,off=null,btns=[],sig='',hov=null,dw=0,cool=0,tm=0,last=performance.now(),lw=0,lh=0,dn=0,px=0,py=0;
+ const oh=e=>{if(e.beta!=null){gyro=true;ang=[e.alpha||0,e.beta,e.gamma||0]}};addEventListener('deviceorientation',oh);
+ const fire=()=>{if(hov&&hov.userData.fn&&!cool){const f=hov.userData.fn;cool=.8;dw=0;f()}};
+ ov.onpointerdown=e=>{dn=1;px=e.clientX;py=e.clientY;fire()};ov.onpointerup=()=>dn=0;
+ ov.onpointermove=e=>{if(dn&&!gyro){yaw-=(e.clientX-px)*.005;pitch=Math.max(-1.4,Math.min(1.4,pitch-(e.clientY-py)*.005));px=e.clientX;py=e.clientY}};
+ const eu=new THREE.Euler(),q1=new Q(-Math.sqrt(.5),0,0,Math.sqrt(.5)),q0=new Q(),zz=new V(0,0,1);
+ function look(){if(gyro){const o=D((screen.orientation&&screen.orientation.angle)||window.orientation||0);eu.set(D(ang[1]),D(ang[0]),-D(ang[2]),'YXZ');
+   const qd=new Q().setFromEuler(eu).multiply(q1).multiply(q0.setFromAxisAngle(zz,-o));
+   if(!off){const f=new V(0,0,-1).applyQuaternion(qd);off=new Q().setFromAxisAngle(new V(0,1,0),Math.atan2(f.x,-f.z))}
+   vc.quaternion.copy(off).multiply(qd)}else{eu.set(pitch,yaw,0,'YXZ');vc.quaternion.setFromEuler(eu)}}
+ const ctrls=()=>[...document.querySelectorAll('#sim select,#sim input[type=range],#sim .btn')].filter(e=>e!==S.vb&&e.offsetParent!==null);
+ const txt=()=>[...document.querySelectorAll('#sim .out')].map(e=>e.innerText).join(' ').replace(/\s+/g,' ').slice(0,650);
+ const sigOf=()=>ctrls().map(e=>e.tagName+(e.tagName=='SELECT'?e.selectedIndex:e.value||e.textContent)).join('|')+txt();
+ function clear(g){while(g.children.length){const m=g.children[0];g.remove(m);if(m.material){m.material.map&&m.material.map.dispose();m.material.dispose()}}}
+ function rebuild(){clear(UI);clear(TP);btns=[];let y=0;
+  const add=(t,x,w,fn,bg)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,.44),cvText(t,Math.round(w*180),80,{bg:bg||'#0b3d5c',sz:38,b:1,c:1}));m.position.set(x,y,0);m.userData.fn=fn;UI.add(m);btns.push(m)};
+  ctrls().forEach(e=>{if(e.tagName=='BUTTON')add(e.textContent.trim(),0,5.4,()=>e.click(),'#e07a1f');
+   else{const sel=e.tagName=='SELECT',mv=d=>()=>{if(sel){e.selectedIndex=(e.selectedIndex+d+e.options.length)%e.options.length;e.dispatchEvent(new Event('change'))}else{e.value=Math.min(+e.max,Math.max(+e.min,+e.value+d));e.dispatchEvent(new Event('input'))}};
+    add('‹',-2.8,.8,mv(-1));add(sel?e.options[e.selectedIndex].text:'القيمة: '+e.value,0,4.4,null,'#15263a');add('›',2.8,.8,mv(1))}
+   y-=.5});
+  add('خروج من النظارة ✕',0,5.4,()=>vrOff&&vrOff(),'#8a2a2a');UI.lookAt(0,0,0);
+  const t=new THREE.Mesh(new THREE.PlaneGeometry(7,1.5),cvText(txt()||'...',1260,270,{bg:'#10243a',sz:30}));TP.add(t);TP.lookAt(0,0,0)}
+ rebuild();sig=sigOf();
+ function frame(dt){look();vc.updateMatrixWorld();const fw=new V(0,0,-1).applyQuaternion(vc.quaternion);ret.position.copy(fw).multiplyScalar(3);ret.quaternion.copy(vc.quaternion);
+  const hit=new THREE.Raycaster(new V(),fw).intersectObjects(btns),nh=hit.length?hit[0].object:null;
+  if(nh!==hov){if(hov)hov.material.color.set(0xffffff);hov=nh;if(hov)hov.material.color.set(0xffffaa);dw=0}
+  cool=Math.max(0,cool-dt);if(hov&&hov.userData.fn&&!cool){dw+=dt;if(dw>1.3)fire()}else dw=0;ret.scale.setScalar(1+dw*1.2);
+  tm+=dt;if(tm>.4){tm=0;const s2=sigOf();if(s2!==sig){sig=s2;rebuild()}}}
+ function render(){const w=innerWidth,h=innerHeight;if(lw!==w||lh!==h){S.r.setSize(w,h,false);lw=w;lh=h}
+  vc.aspect=(w/2)/h;vc.updateProjectionMatrix();vc.updateMatrixWorld();st.update(vc);
+  S.r.setScissorTest(true);S.r.setViewport(0,0,w/2,h);S.r.setScissor(0,0,w/2,h);S.r.render(S.s,st.cameraL);
+  S.r.setViewport(w/2,0,w/2,h);S.r.setScissor(w/2,0,w/2,h);S.r.render(S.s,st.cameraR);S.r.setScissorTest(false)}
+ S.setRd(()=>{const n=performance.now(),dt=Math.min(.1,(n-last)/1000);last=n;frame(dt);render()});
+ const fc=()=>{if(!document.fullscreenElement&&vrOff)vrOff()};addEventListener('fullscreenchange',fc);
+ vrOff=()=>{vrOff=null;S.reset();removeEventListener('deviceorientation',oh);removeEventListener('fullscreenchange',fc);
+  clear(UI);clear(TP);S.s.remove(UI,TP,ret);S.g.position.copy(gp);S.r.setScissorTest(false);S.r.setPixelRatio(pr);S.r.setSize(S.w,S.h,false);S.r.setViewport(0,0,S.w,S.h);
+  S.d.style.cssText=orig;home.insertBefore(S.d,S.vb);ov.remove();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}try{screen.orientation.unlock()}catch(e){}}}
+
+/* ---- الدروس والاختبارات ---- */
+const U=[
+{id:'l0',u:'الوحدة الأولى: بنية الذرة وتركيبها',t:'الدرس 1: نظرية بور لذرة الهيدروجين',sim:bohr,q:[
+ ['عند انتقال إلكترون ذرة الهيدروجين من مستوى أعلى إلى مستوى أقل طاقة:',['يمتص فوتوناً','ينبعث فوتون طاقته تساوي فرق الطاقة بين المستويين','لا تتغير طاقة الذرة'],1,'الفرق في الطاقة ينبعث على شكل فوتون ويعطي الطيف الخطي.'],
+ ['طاقة المستوى الثاني في ذرة الهيدروجين (E = −2.18×10⁻¹⁸/n²) تساوي تقريباً:',['−5.45×10⁻¹⁹ J','−2.18×10⁻¹⁸ J','−1.36×10⁻¹⁹ J'],0,'2.18×10⁻¹⁸ ÷ 4 = 5.45×10⁻¹⁹ والإشارة سالبة.'],
+ ['بحسب العلاقة c = λν، عند زيادة تردد الضوء فإن طوله الموجي:',['يزداد','يقل','لا يتغير'],1,'التردد يتناسب عكسياً مع الطول الموجي.']]},
+{id:'l1',u:'',t:'الدرس 2: النموذج الميكانيكي الموجي للذرة',sim:wave,q:[
+ ['عدد الأفلاك في المستوى الرئيس الثالث (n = 3):',['3','6','9'],2,'عدد الأفلاك = n² = 9 (فلك s وثلاثة أفلاك p وخمسة أفلاك d).'],
+ ['السعة القصوى من الإلكترونات في المستوى الرئيس الرابع (n = 4):',['16','32','18'],1,'السعة = 2n² = 2 × 16 = 32 إلكتروناً.'],
+ ['عدد الكم الفرعي يحدد:',['حجم المستوى الرئيس','الشكل العام للفلك','اتجاه دوران الإلكترون'],1,'الفرعي يحدد الشكل: s كروي وp على شكل فصين.'],
+ ['لا يمكن لإلكترون ثالث أن يدخل فلكاً فيه إلكترونان لأن:',['الإلكترونين يدوران باتجاهين متعاكسين ولا يوجد اتجاه غزل ثالث','الفلك يتسع لثلاثة لكن بحجم أكبر','الإلكترونات تتنافر دائماً'],0,'عدد الكم المغزلي له اتجاهان فقط، فيتسع الفلك لإلكترونين.']]},
+{id:'l2',u:'الوحدة الثانية: التوزيع الإلكتروني والدورية',t:'الدرس 1: التوزيع الإلكتروني للذرات',sim:config,q:[
+ ['التوزيع الإلكتروني لذرة الأكسجين (Z = 8):',['1s² 2s² 2p⁴','1s² 2s² 2p⁶','1s² 2s¹ 2p⁵'],0,'8 إلكترونات: 2 + 2 + 4.'],
+ ['وفق مبدأ أوفباو يُملأ المستوى الفرعي 4s قبل:',['3p','3d','2p'],1,'ذكر الكتاب أن 4s يُملأ قبل 3d.'],
+ ['عدد الإلكترونات المنفردة في 2p³ لذرة النتروجين (قاعدة هوند):',['1','2','3'],2,'تتوزع منفردة على الأفلاك الثلاثة باتجاه غزل واحد.']]},
+{id:'c1',u:'',t:'الدرس 1 (تابع): الجدول الدوري وتصنيف العناصر',sim:ptable,q:[
+ ['يتكوّن الجدول الدوري من:',['7 دورات و18 مجموعة','18 دورة و7 مجموعات','8 دورات و8 مجموعات'],0,'الدورات تمثل المستويات الرئيسة والمجموعات 18.'],
+ ['العناصر الممثلة تقع في المجموعات:',['3 إلى 12','1 و2 و13 إلى 18','1 إلى 8 فقط'],1,'المجموعات 3–12 للعناصر الانتقالية.'],
+ ['عنصر توزيعه 1s² 2s² 2p³ يقع في:',['الدورة 2 والمجموعة 15','الدورة 5 والمجموعة 2','الدورة 3 والمجموعة 15'],0,'أعلى رقم مستوى = 2 (الدورة)، ومجموع إلكترونات المستوى الخارجي 5 (المجموعة 15).'],
+ ['العناصر الانتقالية يضاف الإلكترون الأخير في توزيعها إلى المستوى الفرعي:',['s فقط','d أو f','p فقط'],1,'تقع وسط الجدول وتنقسم إلى انتقالية وانتقالية داخلية.'],
+ ['التوزيع الإلكتروني للمغنيسيوم بدلالة الغاز النبيل:',['[Ne] 3s²','[He] 3s²','[Ar] 3s²'],0,'12Mg: 1s² 2s² 2p⁶ 3s² فيستبدل 1s² 2s² 2p⁶ بالرمز [Ne].']]},
+{id:'l3',u:'',t:'الدرس 2: الخصائص الدورية للعناصر (حجم الذرة والأيون)',sim:radius,q:[
+ ['أيهما أكبر حجماً: ذرة K أم أيون K⁺؟',['ذرة K','أيون K⁺','متساويان'],0,'196 pm مقابل 152 pm.'],
+ ['أيون الكلوريد Cl⁻ أكبر من ذرة Cl بسبب:',['نقص الإلكترونات','زيادة التنافر بين الإلكترونات','زيادة عدد البروتونات'],1,'يكسب إلكتروناً فيزداد التنافر.'],
+ ['أيهما أكبر: ذرة Al أم أيون Al³⁺؟',['ذرة Al','أيون Al³⁺','متساويان'],0,'118 pm مقابل 68 pm.']]},
+{id:'l4',u:'',t:'الدرس 2 (تابع): طاقة التأين والسالبية الكهربائية',sim:trend,q:[
+ ['أي العناصر الآتية له أعلى طاقة تأين أولى؟',['Na','He','Li'],1,'الغازات النبيلة أعلى قيماً، وHe الأعلى في الشكل (8).'],
+ ['لماذا طاقة التأين الأولى للصوديوم أكبر منها للبوتاسيوم؟',['إلكترون التكافؤ في K أبعد عن النواة وأقل ارتباطاً بها','K يمتلك عدداً أقل من المستويات','Na أكبر حجماً'],0,'في K مستويات أكثر ونصف قطر أكبر فيسهل نزع إلكترونه الأبعد.'],
+ ['أي الذرات الآتية الأعلى سالبية كهربائية؟',['O','F','N'],1,'الفلور الأكثر سالبية كهربائية، تليه ذرة الأكسجين ثم النتروجين.'],
+ ['عند النزول في المجموعة الواحدة تقل السالبية الكهربائية لأن:',['شحنة النواة تقل دائماً','نصف قطر الذرة يزداد فيقل انجذاب الإلكترونات المشتركة إليها','عدد المستويات يقل'],1,'كلما زاد نصف القطر قل انجذاب إلكترونات الرابطة إلى الذرة.']]},
+{id:'l5',u:'الوحدة الثالثة: المركبات والروابط الكيميائية',t:'الدرس 1: تركيب لويس',sim:lewis,q:[
+ ['ما الذي تمثله النقاط في تركيب لويس؟',['إلكترونات التكافؤ','البروتونات','النيوترونات'],0,'تُمثَّل إلكترونات التكافؤ بنقطة لكل إلكترون حول رمز العنصر.'],
+ ['عدد النقاط في تركيب لويس لذرة الكلور (Cl):',['5','6','7'],2,'الكلور في المجموعة 17 وله 7 إلكترونات تكافؤ.'],
+ ['عدد الروابط التي تكوّنها ذرة النتروجين N كما في N≡N:',['1','2','3'],2,'رابطة ثلاثية: ثلاثة أزواج من الإلكترونات المشتركة.'],
+ ['ترتبط الذرات بفقد الإلكترونات أو كسبها أو المشاركة بها للوصول إلى:',['توزيع إلكتروني مشابه للغاز النبيل','عدد أكبر من المستويات','عدد ذري أكبر'],0,'ذلك يجعل الذرة مستقرة كالغاز النبيل.']]},
+{id:'l6',u:'',t:'الدرس 1 (تابع): الرابطة الأيونية',sim:ionic,q:[
+ ['الرابطة بين الصوديوم والكلور في NaCl:',['أيونية','تساهمية أحادية','تساهمية ثنائية'],0,'انتقال إلكترون من Na إلى Cl وتجاذب الأيونين المختلفين.'],
+ ['صيغة المركب الناتج من الألمنيوم والكبريت:',['AlS','Al₂S₃','Al₃S₂'],1,'Al³⁺ وS²⁻: مجموع الشحنات صفر عند 2 و3.'],
+ ['يُمثَّل تركيب لويس إلكترونات التكافؤ بـ:',['نقاط حول الرمز','خطوط فقط','أرقام'],0,'نقطة لكل إلكترون تكافؤ.']]},
+{id:'l7',u:'',t:'الدرس 1 (تابع): الرابطة التساهمية والفلزية',sim:covalent,q:[
+ ['عدد أزواج الإلكترونات المشتركة بين ذرتي النتروجين في جزيء N₂:',['1','2','3'],2,'رابطة تساهمية ثلاثية: رابطة سيجما ورابطتا باي.'],
+ ['نوع الرابطة بين الكربون وكل أكسجين في CO₂:',['أحادية','ثنائية','ثلاثية'],1,'رابطة ثنائية: إحداهما سيجما والأخرى باي.'],
+ ['رابطة سيجما تنشأ من:',['تداخل جانبي بين فلكين','تداخل رأسي بين فلكين','انتقال إلكترون كامل'],1,'التداخل الرأسي يعطي سيجما والجانبي بين فلكي p يعطي باي.'],
+ ['الرابطة الفلزية هي قوة التجاذب بين:',['أيونات موجبة وبحر من الإلكترونات الحرة','أيون موجب وأيون سالب','ذرتين تتشاركان زوجاً واحداً'],0,'الفلز يفقد إلكترونات التكافؤ فتتحول ذراته إلى أيونات موجبة محاطة ببحر من الإلكترونات.']]},
+{id:'l8',u:'',t:'الدرس 2: خصائص المركبات والفلزات',sim:conduct,q:[
+ ['هل يوصل NaCl الصلب التيار الكهربائي؟',['نعم','لا'],1,'الأيونات مقيّدة في البلورة.'],
+ ['لماذا درجة انصهار MgO أعلى من NaCl؟',['كتلته أكبر فقط','شحنات أيوناته أكبر فتزداد قوى التجاذب','لأنه تساهمي'],1,'Mg²⁺ وO²⁻ مقابل Na⁺ وCl⁻.'],
+ ['لماذا تُسمّى البلورات الأيونية هشّة؟',['لأن الأيونات تتحرك بحرية','لأن إزاحة طبقة تُقابل أيونات متماثلة الشحنة فتتنافر وتتكسر البلورة','لأن قوى التجاذب ضعيفة'],1,'ظهر ذلك في تجربة هشاشة البلورة.'],
+ ['لا يوصل محلول سكر الجلوكوز التيار الكهربائي لأنه:',['يحتوي أيونات مقيّدة','يحتوي جزيئات متعادلة لا أيونات','صلب'],1,'الجلوكوز مركب تساهمي لا يتأين في الماء.'],
+ ['الفلزات قابلة للطرق والسحب لأن:',['صفوف الأيونات الموجبة تنزلق مع بقاء بحر الإلكترونات حولها','الأيونات المتماثلة تتنافر','الإلكترونات مقيّدة'],0,'بحر الإلكترونات يحفظ تماسك البلورة أثناء الانزلاق.']]},
+{id:'l9',u:'',t:'الدرس 2 (تابع): الصيغ الكيميائية وتسميتها',sim:formula,q:[
+ ['صيغة كلوريد المغنيسيوم:',['MgCl','MgCl₂','Mg₂Cl'],1,'Mg²⁺ وCl⁻: مجموع الشحنات صفر عند أيون Mg واحد وأيوني Cl.'],
+ ['صيغة كبريتات الكالسيوم بعد القسمة على القاسم المشترك:',['CaSO₄','Ca₂(SO₄)₂','Ca(SO₄)₂'],0,'تبديل التكافؤ يعطي Ca₂(SO₄)₂ ثم نقسم على 2.'],
+ ['صيغة المركب من أيون الألمنيوم Al³⁺ وأيون الكبريتات SO₄²⁻:',['AlSO₄','Al₂(SO₄)₃','Al₃(SO₄)₂'],1,'تبديل التكافؤ: Al₂(SO₄)₃ ولا قاسم مشترك.']]},
+{id:'l10',u:'الألعاب والتحديات',t:'🎮 ابنِ الذرة',k:'gA',sim:gAtom,q:[]},
+{id:'l11',u:'',t:'🎮 كوّن الجزيء',k:'gM',sim:gMol,q:[]},
+{id:'l12',u:'',t:'🎮 اكتشف العنصر',k:'gE',sim:gElem,q:[]},
+{id:'l13',u:'المساعد والمعلم',t:'🤖 مساعد الكيمياء',sim:assistant,q:[]},
+{id:'l14',u:'',t:'📝 اختبار المعلم',sim:stest,q:[]},
+{id:'l15',u:'',t:'🧑‍🏫 لوحة المعلم',sim:teacher,q:[]}
+];
+
+function nav(){let h=`<button class="${cur<0?'on':''}" onclick="home()">🏠 الرئيسية</button>`;U.forEach((l,i)=>{if(l.u)h+='<h3>'+l.u+'</h3>';h+=`<button class="${i==cur?'on':''}" onclick="go(${i})">${l.t}${badges[l.id]||(l.k&&badges[l.k])?' ★':''}</button>`});$('#nav').innerHTML=h}
+function go(i){if(vrOff)vrOff();if(tUn){tUn();tUn=null}cancelAnimationFrame(raf);cur=i;if(U[i].sim!==assistant)lastL=i;nav();const l=U[i];
+ $('#m').innerHTML=`<div class="card"><h2>${l.t}</h2><div id="sim"></div></div><div class="card" style="margin-top:12px" id="qz"></div>`;
+ if(l.sim)l.sim($('#sim'));else $('#sim').innerHTML='<p>لم تُبنَ محاكاة هذا الدرس بعد: سأضيفها بعد تحليل صفحاته من الكتاب كاملة.</p>';
+ quiz(l,i)}
+function quiz(l,i){const z=$('#qz');if(!l.q.length){z.innerHTML='';return}let ok=0,n=0;
+ z.innerHTML='<h2>اختبار الدرس</h2>'+l.q.map((q,k)=>`<div class="q"><b>${k+1}) ${q[0]}</b>${q[1].map((o,j)=>`<button data-k="${k}" data-j="${j}">${o}</button>`).join('')}<div class="note"></div></div>`).join('');
+ z.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j,q=l.q[k],box=b.parentNode;if(box.dataset.d)return;box.dataset.d=1;n++;
+  const right=j==q[2];b.classList.add(right?'ok':'no');if(right){ok++;pts+=10}else box.querySelectorAll('button')[q[2]].classList.add('ok');
+  box.querySelector('.note').textContent=(right?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+q[3];
+  if(n==l.q.length){res[l.key||l.id||'l'+i]={ok,n,ts:Date.now()};if(ok==n&&!l.key){badges[l.id||'l'+i]=1}z.insertAdjacentHTML('beforeend',`<div class="out">نتيجتك: ${ok} من ${n}${ok==n&&!l.key?' – حصلت على شارة الدرس ★':''}</div>`);nav()}save();status()})}
+(async()=>{try{if(!(window.claude&&claude.use))return;const[db,us]=await Promise.all([claude.use('db'),claude.use('user')]);DB=db;USR=us;
+ if(us){UID=await us.id();IS_T=!!((await us.canEdit())||(await us.isOwner()))}
+ if(DB&&UID){sync();status()}}catch(e){}})();
+status();home();
+</script>
+</body>
+</html>
